@@ -1,0 +1,43 @@
+# String
+
+## join
+
+> String.join(strings, separator='')
+
+Joins the given strings with separators
+and returns a new string as result.
+
+## toLowerCase
+
+> String.toLowerCase(string)
+
+Converts all characters in the given string to lower case
+and returns a new string as result.
+
+## toUpperCase
+
+> String.toUpperCase(string)
+
+Converts all characters in the given string to upper case
+and returns a new string as result.
+
+## slice
+
+> String.slice(string, start?, end?)
+
+Returns a slice of the given string.
+You can optionally specify start index and end index.
+
+## indexOf
+
+> String.indexOf(string, substring)
+
+Returns the index where the given substring occurs in the given string
+for the first time. Returns `-1` if the substring never occurs.
+
+## lastIndexOf
+
+> String.lastIndexOf(string, substring)
+
+Returns the index where the given substring occurs in the given string
+for the last time. Returns `-1` if the substring never occurs.

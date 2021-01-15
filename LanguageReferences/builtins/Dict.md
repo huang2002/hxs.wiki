@@ -1,0 +1,37 @@
+# Dict
+
+## create
+
+> Dict.create()
+
+Returns an empty dict.
+
+## from
+
+> Dict.from(entries)
+
+Returns a dict containing given entries.
+The entries must be a array of arrays,
+each of which contains a key(string) and a value.
+
+## clone
+
+> Dict.clone(dict)
+
+Returns a copy of the given dict.
+
+## set
+
+> Dict.set(dict, key, value)
+
+Sets the value of specific property whose key is equal to the given one.
+
+## unpack
+
+> Dict.unpack(dict, names, loose=false)
+
+Unpacks the properties in the given dict and
+stores them in variables specified by `names`.
+When option `loose` is false(default),
+errors will be raised if there are more names than available values;
+otherwise, excess names result in `null` values.
