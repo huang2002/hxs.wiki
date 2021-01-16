@@ -25,6 +25,10 @@ Options:
 
 ```
 
+## Online REPL
+
+An online REPL is available [here](https://hxs-repl.vercel.app).
+
 ## Program APIs
 
 You can also use `hxs` as a lib in your own programs.
