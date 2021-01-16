@@ -65,7 +65,8 @@ This is a special syntax rule that invokes specific function(`<value>`)
 with a callback-like argument. Code inside the brackets are transformed
 into a callback and are passed to the function as the only argument.
 The callback is similar to an anonymous function,
-but there is no pre-defined variable/function like `arguments` and `return`.
+but there are no separate variable scopes
+and pre-defined variables/functions like `arguments` and `return`.
 
 This helps implement many functionalities in `hxs`, such as process control:
 

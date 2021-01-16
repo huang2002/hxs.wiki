@@ -113,7 +113,7 @@ never exists outside function `foo`.
 (Of course, `x` is `1` inside function `foo`.)
 
 However, if you want some variables to be available outside a function,
-you can also use `forward` function to forward these variables to the outside
+you can use `forward` function to forward these variables to the outside
 after current function finishes:
 
 ```txt
