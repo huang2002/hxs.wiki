@@ -20,6 +20,12 @@ each of which contains a key(string) and a value.
 
 Returns a copy of the given dict.
 
+## keys
+
+> Dict.keys(dict)
+
+Returns defined keys in the given dict as an array of strings.
+
 ## set
 
 > Dict.set(dict, key, value)
