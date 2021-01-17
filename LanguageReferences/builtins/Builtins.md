@@ -51,7 +51,7 @@ according to the type of the given value.
 
 > print(data...)
 
-Print all arguments to the console. (using `console.log` in JavaScript)
+Print all arguments to the console.
 
 ## sum/substraction/product/quotient/mod/pow
 
