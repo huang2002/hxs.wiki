@@ -127,6 +127,14 @@ export declare namespace Common {
     const createDict: (dict: Dict) => Dict;
 
     /**
+     * Converts the given value into a string
+     * using similar rules used by built-in `string` function.
+     * When `shallow` is set to `true`,
+     * arrays become `'<array>'` instead of expanded version.
+     */
+    const toString: (value: unknown, shallow?: boolean) => string;
+
+    /**
      * A symbol used to define help info on rule handlers
      */
     const HELP_SYMBOL: unique symbol;
