@@ -1,5 +1,11 @@
 # Builtins
 
+## help
+
+> help(target)
+
+Returns the help information of specific target.
+
 ## Built-in Variables
 
 |    Name    |   Type    |

@@ -26,11 +26,10 @@ export interface RuleHandlerEnvironment {
     column: number;
 }
 
-export declare type RuleHandler = (
-    parts: readonly ExpressionPart[],
-    context: EvalContext,
-    env: RuleHandlerEnvironment,
-) => unknown;
+export interface RuleHandler {
+    (parts: readonly ExpressionPart[], context: EvalContext, env: RuleHandlerEnvironment): unknown;
+    [Common.HELP_SYMBOL]?: string;
+}
 
 export interface Rule {
     pattern: RulePattern;
@@ -126,6 +125,16 @@ export declare namespace Common {
      * Creates a standard dict. (null prototype)
      */
     const createDict: (dict: Dict) => Dict;
+
+    /**
+     * A symbol used to define help info on rule handlers
+     */
+    const HELP_SYMBOL: unique symbol;
+
+    /**
+     * Inject help info into the given handler
+     */
+    const injectHelp: (help: string, target: RuleHandler) => RuleHandler;
 
 }
 
