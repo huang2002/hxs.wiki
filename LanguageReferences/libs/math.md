@@ -25,6 +25,30 @@ Returns `1` if `x` is positive;
 Returns `0` if `x` equals zero;
 Returns `-1` otherwise.
 
+## floor
+
+> math.floor(x)
+
+Returns the greatest integer less than or equal to `x`.
+
+## ceil
+
+> math.ceil(x)
+
+Returns the smallest integer greater than or equal to `x`.
+
+## round
+
+> math.round(x)
+
+Returns the nearest integer to `x`.
+
+## sqrt
+
+> math.sqrt(x)
+
+Returns the square root of `x`.
+
 ## min
 
 > math.min(numbers)
