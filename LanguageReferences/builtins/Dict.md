@@ -26,6 +26,12 @@ Returns a copy of the given dict.
 
 Returns defined keys in the given dict as an array of strings.
 
+## has
+
+> Dict.has(dict, key)
+
+Returns a boolean telling whether the given dict has specific key.
+
 ## set
 
 > Dict.set(dict, key, value)

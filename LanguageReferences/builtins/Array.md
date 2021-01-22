@@ -111,6 +111,12 @@ for the first time. Returns `-1` if the value never occurs.
 Returns the index where the given value occurs in the given array
 for the last time. Returns `-1` if the value never occurs.
 
+## includes
+
+> Array.includes(array, value)
+
+Returns a boolean telling whether the given array includes specific value.
+
 ## sort
 
 > Array.sort(array, compareFn?)

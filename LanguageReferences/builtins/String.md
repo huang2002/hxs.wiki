@@ -41,3 +41,9 @@ for the first time. Returns `-1` if the substring never occurs.
 
 Returns the index where the given substring occurs in the given string
 for the last time. Returns `-1` if the substring never occurs.
+
+## includes
+
+> String.includes(string, substring)
+
+Returns a boolean telling whether the given string includes specific substring.
