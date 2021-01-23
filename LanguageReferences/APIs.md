@@ -16,7 +16,7 @@ export declare type RulePatternElement =
 
 export declare type RulePattern = RulePatternElement[];
 
-export declare type InternalValue = ASTNodeTemplate<'value', { value: unknown; }>;
+export declare type InternalValue = ASTNodeTemplate<'value', { value: EvalContextValue; }>;
 
 export declare type ExpressionPart = ASTNode | InternalValue;
 
@@ -27,7 +27,7 @@ export interface RuleHandlerEnvironment {
 }
 
 export interface RuleHandler {
-    (parts: readonly ExpressionPart[], context: EvalContext, env: RuleHandlerEnvironment): unknown;
+    (parts: readonly ExpressionPart[], context: EvalContext, env: RuleHandlerEnvironment): EvalContextValue | void;
     [Common.HELP_SYMBOL]?: string;
 }
 
@@ -157,7 +157,7 @@ export declare const evalAST: (
     ast: readonly ExpressionPart[],
     context: EvalContext,
     fileName: string,
-) => unknown;
+) => EvalContextValue;
 
 /**
  * Evaluate comma separated list.
@@ -176,5 +176,5 @@ export declare const evalCode: (
     code: string,
     context?: Map<string, EvalContextValue>,
     fileName?: string,
-) => unknown;
+) => EvalContextValue;
 ```
