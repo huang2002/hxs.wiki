@@ -98,3 +98,13 @@ while (s < 10) {
     s = s * 2;
 }
 ```
+
+## Loop Control
+
+Inside a `for`/`while` loop, you can use the following built-in functions
+to control the loop process:
+
+| Function Signature | Description                       |
+|:------------------:|:----------------------------------|
+|    `continue()`    | Skip current iteration.           |
+|     `break()`      | Exit the entire loop immediately. |
