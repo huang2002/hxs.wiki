@@ -35,27 +35,28 @@ function evalAST(nodes, context) {
 
 ## Rules
 
-| Pattern              | Action                                                           |
-|----------------------|------------------------------------------------------------------|
-| `<number>`           | Evaluates to a number.                                           |
-| `<glob>`             | Evaluates to a string.                                           |
-| `<word>`             | Evaluates to the value of corresponding variable.                |
-| `<value> $<word>`    | Stores the value(`<value>`) in specific variable(`<word>`).      |
-| `<value>.<word>`     | Access specific property(`<word>`) of the given dict(`<value>`). |
-| `<value>(...)`       | Invokes specific function(`<value>`) with the given arguments.   |
-| `<value>{...}`       | See [Callback Invocation](#callback-invocation).                 |
-| `#<word>`            | Evaluates to a string.                                           |
-| `@<word>(...) {...}` | Creates a named function.                                        |
-| `@(...) {...}`       | Create an anonymous function.                                    |
-| `-<number>`          | Evaluates to the opposite of the given number.                   |
-| `-<word>`            | Evaluates to the opposite of the given variable(a number).       |
-| `-(...)`             | Evaluates to the opposite of the given value(a number).          |
-| `+<number>`          | Evaluates to the given number itself.                            |
-| `+<word>`            | Evaluates to the given variable(a number) itself.                |
-| `+(...)`             | Evaluates to the given value(a number) itself.                   |
-| `(...)`              | Evaluates to the last value in the paratheses.                   |
-| `[...]`              | Creates an array containing the values.                          |
-| `<value>[...]`       | Performs index access.                                           |
+| Pattern               | Action                                                           |
+|-----------------------|------------------------------------------------------------------|
+| `<number>`            | Evaluates to a number.                                           |
+| `<glob>`              | Evaluates to a string.                                           |
+| `<word>`              | Evaluates to the value of corresponding variable.                |
+| `<value> $<word>`     | Stores the value(`<value>`) in specific variable(`<word>`).      |
+| `<value>.<word>`      | Access specific property(`<word>`) of the given dict(`<value>`). |
+| `<value>(...)`        | Invokes specific function(`<value>`) with the given arguments.   |
+| `<value>{...}`        | See [Callback Invocation](#callback-invocation).                 |
+| `#<word>`             | Evaluates to a string.                                           |
+| `@<word>(...) {...}`  | Creates a named function.                                        |
+| `@(...) {...}`        | Create an anonymous function.                                    |
+| `-<number>`           | Evaluates to the opposite of the given number.                   |
+| `-<word>`             | Evaluates to the opposite of the given variable(a number).       |
+| `-(...)`              | Evaluates to the opposite of the given value(a number).          |
+| `+<number>`           | Evaluates to the given number itself.                            |
+| `+<word>`             | Evaluates to the given variable(a number) itself.                |
+| `+(...)`              | Evaluates to the given value(a number) itself.                   |
+| `(...)`               | Evaluates to the last value in the paratheses.                   |
+| `[...]`               | Creates an array containing the values.                          |
+| `<value>[...]`        | Performs index access.                                           |
+| `{ key: value, ... }` | Creates a dict from given key-value pairs.                       |
 
 ### Callback Invocation
 

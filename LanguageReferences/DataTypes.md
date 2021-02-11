@@ -113,7 +113,14 @@ In `hxs`, arrays can be defined using a pair of braces:
 ## Dict
 
 Dictionaries map keys(of string type) to values(anything).
-Currently, dicts can only be defined using `Dict.create` or `Dict.from`.
+You can create a dict by using a pair of brackets containing dict entries
+in form of `key: value` (separated by commas):
+
+```txt
+{ #a: 0, #foo: 'bar' }
+```
+
+Also, dicts can be created using `Dict.create` or `Dict.from`.
 The former one returns an empty dict
 and the latter one accepts an array of arrays containing key-value pairs.
 
