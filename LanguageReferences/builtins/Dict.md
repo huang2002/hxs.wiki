@@ -26,6 +26,12 @@ Returns a copy of the given dict.
 
 Returns defined keys in the given dict as an array of strings.
 
+## entries
+
+> Dict.entries(dict)
+
+Returns defined entries in the given dict as an array of arrays.
+
 ## has
 
 > Dict.has(dict, key)
