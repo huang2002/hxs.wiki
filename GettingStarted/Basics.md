@@ -31,7 +31,14 @@ In `hxs`, there are two ways of defining variables:
     'a string' $str;
     ```
 
-2. Use built-in function `set`:
+2. Use `<word>=(...)` syntax: (the paratheses are required)
+
+    ```txt
+    age=(18);
+    name=('neko');
+    ```
+
+3. Use built-in function `set`:
 
     ```txt
     set('foo', 666);

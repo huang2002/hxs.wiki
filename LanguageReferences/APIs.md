@@ -38,6 +38,10 @@ export interface Rule {
 
 export declare namespace RuleUtils {
 
+    /**
+     * Tells whether the given parts match
+     * the beginning of specific pattern.
+     */
     const match: (pattern: RulePattern, parts: ExpressionPart[]) => boolean;
 
     const ANY: RulePatternElement;
