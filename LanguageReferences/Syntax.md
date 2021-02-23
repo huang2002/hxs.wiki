@@ -4,9 +4,12 @@
 
 `hxs` uses [`3h-ast`](https://github.com/huang2002/3h-ast)
 to tokenize code and generate AST nodes, and interprets them
-from left to right according to the following syntax rules
-based on the AST nodes defined by `3h-ast` and `InternalValue` nodes,
-which represent previously evaluated values.
+according to the syntax rules defined in the next section.
+
+Generally speaking, `hxs` regards everything as expressions
+and expressions are evaluated from left to right until semicolons appear.
+Semicolons indicate the end of current expression evaluation
+and evaluation results are dropped so that you can start a new expression.
 
 ## Rules
 
@@ -51,4 +54,16 @@ This helps implement many functionalities in `hxs`, such as process control:
 if (condition) {
     doSomething();
 };
+```
+
+## Example Code
+
+```txt
+greeting_prefix=('hello');
+
+@greet(#name) {
+    print(greeting_prefix, name);
+};
+
+greet('world');
 ```

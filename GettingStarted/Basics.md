@@ -1,5 +1,9 @@
 # Basics
 
+## Syntax
+
+See [Syntax](Syntax).
+
 ## Data Types
 
 See [DataTypes](DataTypes).
