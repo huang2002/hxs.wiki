@@ -168,8 +168,15 @@ Or, use `Array.*` functions to modify your array. (See [Array](Array))
 
 Dicts(Dictionaries) are used to store paired values,
 where each key(string) maps to a specific value(anything).
+
+You can create dicts using `{ key: value, ... }` syntax:
+
+```txt
+aDict=({ #zero: 0, #one: 1, });
+```
+
 There are many built-in dicts, like namespace `Dict`,
-and you can use `Dict.create` to create a dict:
+and you can also use `Dict.create` to create a dict:
 
 ```txt
 Dict.create([

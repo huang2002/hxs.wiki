@@ -44,7 +44,7 @@ See [Basics#Variables](Basics#variables)
 
 > typeOf(value)
 
-Returns strings(`'number'`/`'string'`/`'boolean'`/`'function'`/`'null'`/`'array'`/`'dict'`)
+Returns a string(`'number'`/`'string'`/`'boolean'`/`'function'`/`'null'`/`'array'`/`'dict'`)
 according to the type of the given value.
 
 ## print

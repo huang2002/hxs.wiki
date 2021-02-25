@@ -18,7 +18,7 @@ that helps you do conditional judgment:
 | `and(b0, b1, ...)` | Returns `true` if all provided booleans are `true`; returns `false` otherwise.                  |
 | `or(b0, b1, ...)`  | Returns `false` if all provided booleans are `false`; returns `true` otherwise.                 |
 
-## If
+## if
 
 > if (condition0) { ... } (condition1) { ... } ...;
 
@@ -47,7 +47,7 @@ if (condition0) {
 }
 ```
 
-## For
+## for
 
 > for (cursorName, start, end, step?) { ... };
 
@@ -74,7 +74,7 @@ Notes:
 - The step parameter can be omitted and its default value is `+1` or `-1`
     based on `start` and `end`.
 
-## While
+## while
 
 > while (condition) { ... };
 
@@ -85,7 +85,7 @@ so that you can repeat some operations as long as the given condition is `true`:
 1 $s;
 while (lt(s, 10)) {
     print('s=', s);
-    product(s, 2) $;
+    product(s, 2) $s;
 };
 ```
 
