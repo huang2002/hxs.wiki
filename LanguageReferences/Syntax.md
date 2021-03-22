@@ -32,7 +32,7 @@ and evaluation results are dropped so that you can start a new expression.
 | `+<number>`           | Evaluates to the given number itself.                              |
 | `+<word>`             | Evaluates to the given variable(a number) itself.                  |
 | `+(...)`              | Evaluates to the given value(a number) itself.                     |
-| `(...)`               | Evaluates to the last value in the paratheses.                     |
+| `(...)`               | Evaluates to the value in the paratheses.                          |
 | `[...]`               | Creates an array containing the values.                            |
 | `<value>[...]`        | Performs index access.                                             |
 | `{ key: value, ... }` | Creates a dict from given key-value pairs.                         |
