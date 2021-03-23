@@ -18,6 +18,7 @@ that helps you do conditional judgment:
 |    `not(bool)`     | Returns the opposite of the given boolean. (`true` becomes `false` and `false` becomes `true`.) |
 | `and(b0, b1, ...)` | Returns `true` if all provided booleans are `true`; returns `false` otherwise.                  |
 | `or(b0, b1, ...)`  | Returns `false` if all provided booleans are `false`; returns `true` otherwise.                 |
+|   `xor(b0, b1)`    | Returns `true` only if the two provided booleans are different.                                 |
 
 ## if
 

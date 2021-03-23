@@ -57,7 +57,7 @@ Print all arguments to the console.
 
 See [Basics#Arithmetic Operations](Basics#arithmetic-operations).
 
-## gt/gte/lt/lte/eq/neq/not/and/or
+## gt/gte/lt/lte/eq/neq/not/and/or/xor
 
 See [Process Control#Conditional Judgment](ProcessControl#conditional-judgment).
 
