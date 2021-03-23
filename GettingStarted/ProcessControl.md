@@ -14,6 +14,7 @@ that helps you do conditional judgment:
 | `lt(x0, x1, ...)`  | Tells whether `x0 < x1 < ...`. (Less Than)                                                      |
 | `lte(x0, x1, ...)` | Tells whether `x0 <= x1 <= ...`. (Less Than or Equal)                                           |
 | `eq(x0, x1, ...)`  | Tells whether `x0 = x1 = ...`. (Equal)                                                          |
+| `neq(x0, x1, ...)` | Tells whether `x0`, `x1`... are different to each other. (Not Equal)                            |
 |    `not(bool)`     | Returns the opposite of the given boolean. (`true` becomes `false` and `false` becomes `true`.) |
 | `and(b0, b1, ...)` | Returns `true` if all provided booleans are `true`; returns `false` otherwise.                  |
 | `or(b0, b1, ...)`  | Returns `false` if all provided booleans are `false`; returns `true` otherwise.                 |
