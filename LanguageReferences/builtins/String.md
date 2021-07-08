@@ -1,10 +1,16 @@
 # String
 
+## sizeOf
+
+> String.sizeOf(string)
+
+Returns the length of specific string.
+
 ## join
 
-> String.join(strings, separator='')
+> String.join(parts...)
 
-Joins the given strings with separators
+Joins the given parts(converted into strings automatically)
 and returns a new string as result.
 
 ## toLowerCase
@@ -23,7 +29,7 @@ and returns a new string as result.
 
 ## slice
 
-> String.slice(string, start?, end?)
+> String.slice(string, start = 0, end = String.sizeOf(string))
 
 Returns a slice of the given string.
 You can optionally specify start index and end index.

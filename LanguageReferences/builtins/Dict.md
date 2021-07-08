@@ -46,7 +46,7 @@ Sets the value of specific property whose key is equal to the given one.
 
 ## unpack
 
-> Dict.unpack(dict, names, loose=false)
+> Dict.unpack(dict, names, loose = false)
 
 Unpacks the properties in the given dict and
 stores them in variables specified by `names`.

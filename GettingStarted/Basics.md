@@ -8,46 +8,14 @@ See [Syntax](Syntax).
 
 See [DataTypes](DataTypes).
 
-## Arithmetic Operations
-
-In `hxs`, arithmetic operations are also implemented by functions:
-
-|     Function Signature      | Description               |
-|:---------------------------:|---------------------------|
-|     `sum(x0, x1, ...)`      | Returns `x0 + x1 + ...`.  |
-| `substraction(x0, x1, ...)` | Returns `x0 - x1 - ...`.  |
-|   `product(x0, x1, ...)`    | Returns `x0 * x1 * ...`.  |
-|   `quotient(x0, x1, ...)`   | Returns `x0 / x1 / ...`.  |
-|         `mod(a, b)`         | Returns `a mod b`.        |
-|         `pow(a, b)`         | Returns `a ^ b`($a^{b}$). |
-
-More mathematic functions can be found in the [`math`](math) lib.
-
 ## Variables
 
 Variables are used to store specific values.
-In `hxs`, there are two ways of defining variables:
+In `hxs`, variables are defined using syntax pattern `a = b`:
 
-1. Use `<value>$<word>` syntax:
-
-    ```txt
-    3.14 $pi;
-    'a string' $str;
-    ```
-
-2. Use `<word>=(...)` syntax: (the paratheses are required)
-
-    ```txt
-    age=(18);
-    name=('neko');
-    ```
-
-3. Use built-in function `set`:
-
-    ```txt
-    set('foo', 666);
-    set('bar', 999);
-    ```
+```txt
+my_name = 'hxs';
+```
 
 Variable names can consist of arbitrary letters, underscores(`_`) and digits,
 but they can't start with digits.
@@ -55,7 +23,7 @@ but they can't start with digits.
 After variables are defined, they can be accessed using their names:
 
 ```txt
-'hello world' $str;
+str = 'hello world';
 print(str);
 ```
 
@@ -64,14 +32,14 @@ which receives a variable name and returns a boolean telling whether the
 variable exists:
 
 ```txt
-print(exist('null'));
-print(exist(#undefined));
+print(exist(#null)); `Prints "true".`;
+print(exist(#undefined)); `Prints "false".`;
 ```
 
 To delete a variable, use `delete`:
 
 ```txt
-'blahblah' $str;
+str = 'blahblah';
 delete(#str);
 ```
 
@@ -82,7 +50,7 @@ Functions can be invoked in two ways:
 1. Using a pair of paratheses containing arguments:
 
     ```txt
-    print('hello world');
+    print('hello', ' ', 'world');
     ```
 
 2. Using a pair of brackets containing a code block
@@ -110,10 +78,10 @@ and all operations inside functions can't modify outside variables.
 For example,
 
 ```txt
-0 $x;
-@foo() {
-    1 $x;
-    'hi' $str;
+x = 0;
+foo = @() {
+    x = 1;
+    str = 'hi';
 };
 foo();
 ```
@@ -123,16 +91,16 @@ no matter `foo` has been invoked or not, and variable `str`
 never exists outside function `foo`.
 (Of course, `x` is `1` inside function `foo`.)
 
-However, if you want some variables to be available outside a function,
-you can use `forward` function to forward these variables to the outside
-after current function finishes:
+If you want some variables to be available outside a function,
+you can use `forward` function to forward these variables
+to the outside: (This is done after current function finishes.)
 
 ```txt
-0 $x;
-@foo() {
+x = 0;
+foo = @() {
     forward([#x, #str]);
-    1 $x;
-    'hi' $str;
+    x = 1;
+    str = 'hi';
 };
 foo();
 ```
@@ -146,23 +114,23 @@ Arrays are commonly used to store a sequence of values.
 To create an array, use braces, `Array.create` or `Array.of`:
 
 ```txt
-3 $arraySize;
-0 $initValue;
+array_size = 3;
+init_value = 0;
 print([0, 1, 2]);
-print(Array.create(arraySize, initValue));
+print(Array.create(array_size, init_value));
 print(Array.of('a', 'b', 'c'));
 ```
 
 Then, use index access operation to access values at specific index:
-(indices starts from 0; negative indices maps to positive ones
-counting from the last element to the first)
+(indices starts from 0; negative ones means counting from the last to the first)
 
 ```txt
-print(myArray[0]);
-print(myArray[-1]);
+my_array = ['a', 'b', 'c'];
+print(my_array[0]); `Prints "a"`;
+print(my_array[-1]); `Prints "c"`;
 ```
 
-Or, use `Array.*` functions to modify your array. (See [Array](Array))
+Or use `Array.*` functions to modify your array. (See [Array](Array).)
 
 ## Dicts
 
@@ -172,25 +140,27 @@ where each key(string) maps to a specific value(anything).
 You can create dicts using `{ key: value, ... }` syntax:
 
 ```txt
-aDict=({ #zero: 0, #one: 1, });
+my_dict = { #a: 0, #b: 'blahblah', };
 ```
 
 There are many built-in dicts, like namespace `Dict`,
 and you can also use `Dict.create` to create a dict:
 
 ```txt
-Dict.create([
-    [#foo, 0],
-    [#bar, '1'],
-]) $myDict;
+another_dict = Dict.create([
+    [#a, 0],
+    [#b, 'blahblah'],
+]);
 ```
 
 After a dict is created, use `Dict.set` to set its properties
-and use index access operation or `Dict.get` to get them:
+and use key access syntax or `Dict.get` to get them:
 
 ```txt
-Dict.set(myDict, 'baz', ['a', 'b', 'c']);
-print(myDict.foo);
-print(myDict[#bar]);
-print(Dict.get(myDict, 'baz'));
+Dict.set(my_dict, #baz, ['a', 'b', 'c']);
+print(my_dict.a);
+print(my_dict[#b]);
+print(Dict.get(my_dict, #baz));
 ```
+
+See [Dict](Dict) for more APIs.

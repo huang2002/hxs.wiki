@@ -2,8 +2,8 @@
 
 ## Command Line Interface
 
-`hxs` is provided as an [NPM](https://www.npmjs.com) package and you can install it
-via NPM and use it directly in your command line.
+`hxs` is provided as an [NPM](https://www.npmjs.com) package, so you can install it
+via NPM and use it directly in your command line:
 
 ```bash
 $ npm i -g hxs
@@ -29,7 +29,7 @@ Options:
 
 An online REPL is available [here](https://hxs-repl.vercel.app).
 
-## Program APIs
+## APIs
 
 You can also use `hxs` as a lib in your own programs.
 See [APIs](APIs) for more information.

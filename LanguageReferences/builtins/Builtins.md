@@ -12,56 +12,45 @@ Returns the help information of specific target.
 |:----------:|:---------:|
 |   `true`   | `boolean` |
 |  `false`   | `boolean` |
-| `infinity` | `number`  |
-|   `null`   |  `null`   |
+| `Infinity` | `number`  |
 |   `NaN`    | `number`  |
+|   `null`   |  `null`   |
 
 ## Built-in Dicts
 
-These built-in dicts are actually namespaces with separate documentations:
+These built-in dicts are namespaces with separate documentations:
 
-|   Name   | Documentation Link |
-|:--------:|:------------------:|
-| `String` |  [String](String)  |
-| `Array`  |   [Array](Array)   |
-|  `Dict`  |    [Dict](Dict)    |
+|    Name    |  Documentation Link  |
+|:----------:|:--------------------:|
+|  `String`  |   [String](String)   |
+|  `Array`   |    [Array](Array)    |
+|   `Dict`   |     [Dict](Dict)     |
+| `Function` | [Function](Function) |
 
-## import
+## Built-in Functions
 
-> import(libName)
-
-Returns specific lib. (Expect a string as lib name.)
-
-## if/for/while
+### if/for/while
 
 See [Process Control](ProcessControl).
 
-## set/get/exist/delete
+### exist/delete
 
 See [Basics#Variables](Basics#variables)
 
-## typeOf
+### typeOf
 
 > typeOf(value)
 
 Returns a string(`'number'`/`'string'`/`'boolean'`/`'function'`/`'null'`/`'array'`/`'dict'`)
 according to the type of the given value.
 
-## print
+### print
 
 > print(data...)
 
 Print all arguments to the console.
 
-## sum/substraction/product/quotient/mod/pow
-
-See [Basics#Arithmetic Operations](Basics#arithmetic-operations).
-
-## gt/gte/lt/lte/eq/neq/not/and/or/xor
-
-See [Process Control#Conditional Judgment](ProcessControl#conditional-judgment).
-
-## number
+### number
 
 > number(value)
 
@@ -74,7 +63,7 @@ according to the following rules:
     and return the result(`NaN` if it can't be parsed as a number);
 - Return `NaN` otherwise.
 
-## string
+### string
 
 > string(value)
 
@@ -88,7 +77,7 @@ according to the following rules:
 - If the value is a function, return `'<function>'`;
 - If the value is a dict, return `'<dict>'`;
 
-## boolean
+### boolean
 
 > boolean(value)
 

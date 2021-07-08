@@ -2,16 +2,10 @@
 
 ## create
 
-> Array.create(size?, init=null)
+> Array.create(size = 0, init = null)
 
 Returns a newly-created array.
 You can optionally specify a size and an initial value to fill the array.
-
-## of
-
-> Array.of(data...)
-
-Converts the argument list into an array and returns it.
 
 ## clone
 
@@ -57,7 +51,7 @@ Removes the first element of the array and returns it.
 
 ## slice
 
-> Array.slice(array, start?, end?)
+> Array.slice(array, start = 0, end = Array.sizeOf(array)))
 
 Returns a slice of the given array.
 You can optionally specify start index and end index.
@@ -70,7 +64,7 @@ Inserts some data at the given index in the array.
 
 ## remove
 
-> Array.remove(array, index, count=1)
+> Array.remove(array, index, count = 1)
 
 Removes some elements at the given index in the array.
 
@@ -82,14 +76,14 @@ Empties the given array.
 
 ## flat
 
-> Array.flat(arrays, depth=1)
+> Array.flat(arrays, depth = 1)
 
 Flatten the given array of arrays.
 You can optionally specify the flattening depth.
 
 ## unpack
 
-> Array.unpack(array, names, loose=false)
+> Array.unpack(array, names, loose = false)
 
 Unpacks the elements in the given array and
 stores them in variables specified by `names`.
@@ -124,4 +118,4 @@ Returns a boolean telling whether the given array includes specific value.
 Sorts the given array according to the given comparing function.
 Two elements are swapped when the comparing function returns a positive value.
 The default comparing function sorts elements in ascending order.
-(uses `Array.prototype.sort` in JavaScript)
+(Using `Array.prototype.sort` in JavaScript source code.)
