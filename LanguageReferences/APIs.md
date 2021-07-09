@@ -5,180 +5,159 @@ export as namespace HXS;
 
 import { ASTNode, ASTNodeTemplate } from '3h-ast';
 
-export declare type RulePatternElement =
-    | { type?: void; }
-    | { type: 'value'; }
-    | { type: 'word'; }
-    | { type: 'glob'; }
-    | { type: 'number'; }
-    | { type: 'symbol'; value: string; }
-    | { type: 'span'; start: string; };
+export declare const HELP_SYMBOL: unique symbol;
 
-export declare type RulePattern = RulePatternElement[];
-
-export declare type InternalValue = ASTNodeTemplate<'value', { value: EvalContextValue; }>;
-
-export declare type ExpressionPart = ASTNode | InternalValue;
-
-export interface RuleHandlerEnvironment {
-    fileName: string;
-    line: number;
-    column: number;
-}
-
-export interface RuleHandler {
-    (parts: readonly ExpressionPart[], context: EvalContext, env: RuleHandlerEnvironment): EvalContextValue | void;
-    [Common.HELP_SYMBOL]?: string;
-}
-
-export interface Rule {
-    pattern: RulePattern;
-    handler: RuleHandler;
-}
-
-export declare namespace RuleUtils {
-
-    /**
-     * Tells whether the given parts match
-     * the beginning of specific pattern.
-     */
-    const match: (pattern: RulePattern, parts: ExpressionPart[]) => boolean;
-
-    const ANY: RulePatternElement;
-
-    const VALUE: RulePatternElement;
-
-    const WORD: RulePatternElement;
-
-    const GLOB: RulePatternElement;
-
-    const NUMBER: RulePatternElement;
-
-    const BACKQUOTE: RulePatternElement;
-    const TILDE: RulePatternElement;
-    const EXCLAMATION: RulePatternElement;
-    const AT: RulePatternElement;
-    const HASH: RulePatternElement;
-    const DOLLAR: RulePatternElement;
-    const PERCENT: RulePatternElement;
-    const CARRET: RulePatternElement;
-    const AND: RulePatternElement;
-    const STAR: RulePatternElement;
-    const UNDERSCORE: RulePatternElement;
-    const MINUS: RulePatternElement;
-    const PLUS: RulePatternElement;
-    const EQUAL: RulePatternElement;
-    const PIPE: RulePatternElement;
-    const BACKSLASH: RulePatternElement;
-    const COLON: RulePatternElement;
-    const SEMICOLON: RulePatternElement;
-    const DOUBLE_QUOTE: RulePatternElement;
-    const QUOTE: RulePatternElement;
-    const COMMA: RulePatternElement;
-    const DOT: RulePatternElement;
-    const SLASH: RulePatternElement;
-    const QUESTION: RulePatternElement;
-
-    const SPAN_PARATHESIS: RulePatternElement;
-    const SPAN_BRACE: RulePatternElement;
-    const SPAN_BRACKET: RulePatternElement;
-
-}
-
-export declare const rules: Rule[];
-
-export declare type EvalContextValue =
+export declare type ContextValue =
     | null
     | boolean
     | number
     | string
-    | { [key: string]: EvalContextValue; } // Dict
-    | RuleHandler
-    | EvalContextValue[];
+    | Dict
+    | FunctionHandler
+    | ContextValue[];
 
-export declare type Dict = Record<string, EvalContextValue>;
+export interface Dict {
+    [key: string]: ContextValue;
+    [HELP_SYMBOL]?: string;
+}
 
-export declare type EvalContext = Map<string, EvalContextValue>;
+export declare type ContextStore = Map<string, ContextValue>;
 
-export declare namespace Common {
+export declare type ValueNode = ASTNodeTemplate<'value', {
+    value: ContextValue;
+}>;
 
-    /**
-     * Raise specific error with provided message.
-     * (Environment information will be appended to the message.)
-     */
-    const raise: (
-        constructor: ErrorConstructor,
-        msg: string,
-        env: RuleHandlerEnvironment,
-    ) => never;
+export declare type SyntaxNode = ASTNode | ValueNode;
 
-    /**
-     * Check argument count and throw errors if needed.
-     */
-    const checkArgs: (
-        args: unknown[],
-        env: RuleHandlerEnvironment,
-        functionName: string,
-        minCount: number,
-        maxCount: number,
-    ) => void;
+export interface ScriptContext {
+    store: ContextStore;
+    source: string;
+}
 
-    const isDict: (v: unknown) => v is Record<string, unknown>;
+export declare type SyntaxHandler = (buffer: SyntaxNode[], index: number, context: ScriptContext) => void;
+
+export interface FunctionHandler<T extends ContextValue = ContextValue> {
+    (rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext): T;
+    [HELP_SYMBOL]?: string;
+}
+
+export declare namespace Utils {
 
     /**
-     * Creates a standard dict. (null prototype)
+     * A stable in-place sorting function.
      */
+    const sort: <T>(array: T[], compare: (a: T, b: T) => number) => void;
+
+    /**
+     * Remove specific element(s) from the array.
+     * (Default count: `array.length - start`)
+     */
+    const removeElements: (array: any[], start: number, count?: number) => void;
+
+    const normalizeIndex: (index: number, arraySize: number, referrer: SyntaxNode, context: ScriptContext, allowEnd?: boolean) => number;
+
+    /**
+     * Throw a specific error with environment info appended.
+     */
+    const raise: (constructor: ErrorConstructor, message: string, referrer: SyntaxNode, context: ScriptContext) => never;
+
+    const parseNumber: (node: NumberNode, context: ScriptContext) => number;
+
+    const isDict: (value: unknown) => value is Dict;
+
     const createDict: (dict: Dict) => Dict;
 
-    /**
-     * Converts the given value into a string
-     * using similar rules used by built-in `string` function.
-     * When `shallow` is set to `true`,
-     * arrays become `'<array>'` instead of expanded version.
-     */
-    const toString: (value: unknown, shallow?: boolean) => string;
+    const createValueNode: (value: ContextValue, referrer: SyntaxNode) => ValueNode;
+
+    const replaceBuffer: (buffer: SyntaxNode[], start: number, width: number, replacement: SyntaxNode) => void;
 
     /**
-     * A symbol used to define help info on rule handlers
+     * Excute the callback with the temporary variables
+     * defined in context store and recover conflicting
+     * variables after execution.
      */
-    const HELP_SYMBOL: unique symbol;
+    const injectTemp: (store: ContextStore, variables: Dict, callback: () => void) => void;
 
-    /**
-     * Inject help info into the given handler
-     */
-    const injectHelp: (help: string, target: RuleHandler) => RuleHandler;
+    const injectHelp: <T>(helpInfo: string, target: T) => T;
+
+    const toString: (value: ContextValue, shallow?: boolean) => string;
+
+    const toDisplay: (value: ContextValue, shallow?: boolean | undefined) => string;
 
 }
 
 /**
- * Built-in libs.
+ * Parse single argument declaration.
  */
-export declare const libs: Map<string, Record<string, EvalContextValue>>;
-
-export declare const builtins: EvalContext;
-
-export declare const evalAST: (
-    ast: readonly ExpressionPart[],
-    context: EvalContext,
-    fileName: string,
-) => EvalContextValue;
+export declare const parseArg: (rawArgList: readonly SyntaxNode[], begin: number, end: number, context: ScriptContext) => string;
 
 /**
- * Evaluate comma separated list.
+ * Parse argument list.
  */
-export declare const evalList: (
-    list: readonly ExpressionPart[],
-    context: EvalContext,
-    fileName: string,
-) => EvalContextValue[];
+export declare const parseArgList: (rawArgList: readonly SyntaxNode[], context: ScriptContext) => string[];
+
+export declare type FunctionCallback = (args: ContextValue[], referrer: SyntaxNode, context: ScriptContext) => ContextValue;
+
+export declare const createFunctionHandler: (minArgCount: number, maxArgCount: number, callback: FunctionCallback) => FunctionHandler;
 
 /**
- * Default context: `new Map(builtins)`
- * Default fileName: `'unknown'`
+ * Create a function from source code.
  */
-export declare const evalCode: (
-    code: string,
-    context?: Map<string, EvalContextValue>,
-    fileName?: string,
-) => EvalContextValue;
+export declare const createInlineFunction: SyntaxHandler;
+
+export interface OperatorDefinition {
+    symbol: string;
+    priority: number;
+    handler: SyntaxHandler;
+}
+
+/**
+ * List of operator definitions.
+ */
+export declare const operators: readonly OperatorDefinition[];
+
+/**
+ * A utility map. (operator->handler)
+ */
+export declare const operatorHandlers: ReadonlyMap<string, SyntaxHandler>;
+
+/**
+ * Another utility map. (operator->priority)
+ */
+export declare const operatorPriorities: ReadonlyMap<string, number>;
+
+export declare const createBinaryOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+
+export declare const builtins: ContextStore;
+
+/**
+ * Evalute a single node.
+ */
+export declare const evalNode: (node: SyntaxNode, context: ScriptContext) => ContextValue;
+
+/**
+ * Execute and replace the given node of the buffer.
+ */
+export declare const evalBufferNode: (buffer: SyntaxNode[], index: number, referrer: SyntaxNode, context: ScriptContext) => ContextValue;
+
+/**
+ * Evalute an expression.
+ */
+export declare const evalExpression: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => ContextValue;
+
+/**
+ * Evaluate the given nodes.
+ */
+export declare const evalNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => ContextValue;
+
+/**
+ * Evalute an list.
+ */
+export declare const evalList: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => (string | number | boolean | import("./common").Dict | import("./common").FunctionHandler<ContextValue> | ContextValue[] | null)[];
+
+/**
+ * Execute the given code.
+ */
+export declare const evalCode: (code: string, context?: Partial<ScriptContext> | undefined) => ContextValue;
+
 ```
