@@ -6,6 +6,13 @@
 
 Returns the help information of specific target.
 
+## injectHelp
+
+> injectHelp(helpInfo, target)
+
+Inject help information into specific target.
+(Returns `target` after injection.)
+
 ## Built-in Variables
 
 |    Name    |   Type    |
@@ -26,6 +33,7 @@ These built-in dicts are namespaces with separate documentations:
 |  `Array`   |    [Array](Array)    |
 |   `Dict`   |     [Dict](Dict)     |
 | `Function` | [Function](Function) |
+|   `Math`   |     [Math](Math)     |
 
 ## Built-in Functions
 
