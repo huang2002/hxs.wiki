@@ -1,4 +1,4 @@
-# math
+# Math
 
 ## Constants
 
@@ -9,13 +9,13 @@
 
 ## random
 
-> math.random()
+> Math.random()
 
 Returns a random number(decimal) between 0 and 1.
 
 ## sign
 
-> math.sign(x)
+> Math.sign(x)
 
 Returns 1 if `x` is positive;
 Returns 0 if `x` equals zero;
@@ -23,47 +23,47 @@ Returns -1 otherwise.
 
 ## min
 
-> math.min(numbers)
+> Math.min(numbers)
 
 Returns the minimum value in the given array of numbers.
 (Returns infinity if an empty array is given.)
 
 ## max
 
-> math.max(numbers)
+> Math.max(numbers)
 
 Returns the maximum value in the given array of numbers.
 (Returns -infinity if an empty array is given.)
 
 ## sum
 
-> math.sum(numbers)
+> Math.sum(numbers)
 
 Returns the sum of the given numbers.
 (Returns 0 if an empty array is given.)
 
 ## mean
 
-> math.mean(numbers)
+> Math.mean(numbers)
 
 Returns the mean of the given numbers.
 (Throws an error if an empty array is given.)
 
 ## log
 
-> math.log(a, b)
+> Math.log(a, b)
 
 Returns $\log_{a} b$.
 
 ## ln
 
-> math.ln(x)
+> Math.ln(x)
 
 Returns $\ln x$
 
 ## lg
 
-> math.lg(x)
+> Math.lg(x)
 
 Returns $\lg x$
 
@@ -71,42 +71,42 @@ Returns $\lg x$
 
 | Function Signature | Description       |
 |:------------------:|:------------------|
-|       sin(x)       | Returns $\sin x$. |
-|       cos(x)       | Returns $\cos x$. |
-|       tan(x)       | Returns $\tan x$. |
-|       csc(x)       | Returns $\csc x$. |
-|       sec(x)       | Returns $\sec x$. |
-|       cot(x)       | Returns $\cot x$. |
+|    Math.sin(x)     | Returns $\sin x$. |
+|    Math.cos(x)     | Returns $\cos x$. |
+|    Math.tan(x)     | Returns $\tan x$. |
+|    Math.csc(x)     | Returns $\csc x$. |
+|    Math.sec(x)     | Returns $\sec x$. |
+|    Math.cot(x)     | Returns $\cot x$. |
 
 ## inverse trigonometric functions
 
 | Function Signature | Description            |
 |:------------------:|:-----------------------|
-|      asin(x)       | Returns $\arcsin x$.   |
-|      acos(x)       | Returns $\arccos x$.   |
-|      atan(x)       | Returns $\arctan x$.   |
-|      acsc(x)       | Returns $\csc^{-1} x$. |
-|      asec(x)       | Returns $\sec^{-1} x$. |
-|      acot(x)       | Returns $\cot^{-1} x$. |
+|    Math.asin(x)    | Returns $\arcsin x$.   |
+|    Math.acos(x)    | Returns $\arccos x$.   |
+|    Math.atan(x)    | Returns $\arctan x$.   |
+|    Math.acsc(x)    | Returns $\csc^{-1} x$. |
+|    Math.asec(x)    | Returns $\sec^{-1} x$. |
+|    Math.acot(x)    | Returns $\cot^{-1} x$. |
 
 ## hyperbolic functions
 
 | Function Signature | Description                  |
 |:------------------:|:-----------------------------|
-|      sinh(x)       | Returns $\sinh x$.           |
-|      cosh(x)       | Returns $\cosh x$.           |
-|      tanh(x)       | Returns $\tanh x$.           |
-|      csch(x)       | Returns $\frac{1}{\sinh x}$. |
-|      sech(x)       | Returns $\frac{1}{\cosh x}$. |
-|      coth(x)       | Returns $\coth x$.           |
+|    Math.sinh(x)    | Returns $\sinh x$.           |
+|    Math.cosh(x)    | Returns $\cosh x$.           |
+|    Math.tanh(x)    | Returns $\tanh x$.           |
+|    Math.csch(x)    | Returns $\frac{1}{\sinh x}$. |
+|    Math.sech(x)    | Returns $\frac{1}{\cosh x}$. |
+|    Math.coth(x)    | Returns $\coth x$.           |
 
 ## inverse hyperbolic functions
 
 | Function Signature | Description                       |
 |:------------------:|:----------------------------------|
-|      asinh(x)      | Returns $\sinh^{-1} x$.           |
-|      acosh(x)      | Returns $\cosh^{-1} x$.           |
-|      atanh(x)      | Returns $\tanh^{-1} x$.           |
-|      acsch(x)      | Returns $\sinh^{-1} \frac{1}{x}$. |
-|      asech(x)      | Returns $\cosh^{-1} \frac{1}{x}$. |
-|      acoth(x)      | Returns $\coth^{-1} x$.           |
+|   Math.asinh(x)    | Returns $\sinh^{-1} x$.           |
+|   Math.acosh(x)    | Returns $\cosh^{-1} x$.           |
+|   Math.atanh(x)    | Returns $\tanh^{-1} x$.           |
+|   Math.acsch(x)    | Returns $\sinh^{-1} \frac{1}{x}$. |
+|   Math.asech(x)    | Returns $\cosh^{-1} \frac{1}{x}$. |
+|   Math.acoth(x)    | Returns $\coth^{-1} x$.           |
