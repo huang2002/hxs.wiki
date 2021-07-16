@@ -2,10 +2,10 @@
 
 ## Constants
 
-| Name | Description                                                         |
-|:----:|:--------------------------------------------------------------------|
-|  PI  | The ratio of the circumference of a circle to its diameter. ($\pi$) |
-|  E   | Euler's number, the base of natural logarithms. ($e$)               |
+|  Name   | Description                                                         |
+|:-------:|:--------------------------------------------------------------------|
+| Math.PI | The ratio of the circumference of a circle to its diameter. ($\pi$) |
+| Math.E  | Euler's number, the base of natural logarithms. ($e$)               |
 
 ## random
 
