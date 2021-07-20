@@ -140,15 +140,31 @@ export declare const evalNode: (node: SyntaxNode, context: ScriptContext) => Con
  */
 export declare const evalBufferNode: (buffer: SyntaxNode[], index: number, referrer: SyntaxNode, context: ScriptContext) => ContextValue;
 
+export declare type OperatorNode = SymbolNode | SpanNode;
+
+export declare const getOperatorNodes: (buffer: SyntaxNode[], context: ScriptContext) => OperatorNode[];
+
+export declare const executeOperatorNodes: (buffer: SyntaxNode[], operatorNodes: readonly OperatorNode[], context: ScriptContext) => ContextValue;
+
 /**
  * Evalute an expression.
  */
 export declare const evalExpression: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => ContextValue;
 
+export declare type CompiledNodes = Readonly<{
+    buffers: readonly (SyntaxNode[])[];
+    operatorNodes: readonly (readonly OperatorNode[])[];
+    endsWithSemicolon: boolean;
+}>;
+
+export declare const compileNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => CompiledNodes;
+
+export declare const evalCompiledNodes: (compiledNodes: CompiledNodes, context: ScriptContext, copyBuffers?: boolean) => import("../common").ContextValue;
+
 /**
  * Evaluate the given nodes.
  */
-export declare const evalNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => ContextValue;
+export declare const evalNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => import("../common").ContextValue;
 
 /**
  * Evalute an list.
