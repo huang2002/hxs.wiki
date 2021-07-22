@@ -27,15 +27,15 @@ and expressions should be separated by semicolons.
 |        `a < b`,`a > b`, `a <= b`, `a >= b`        | Comparison. (Numbers only.)                                 |
 |                `a == b`, `a != b`                 | Comparison. (Any value.)                                    |
 |                 `a << b`,`a >> b`                 | Left shift/Right shift. (Bit operation.)                    |
-|          `a & b`, `a | b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                            |
-|             `a && b`, `a || b`, `!x`              | And/Or/Not. (Boolean operation.)                            |
+|         `a & b`, `a \| b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                            |
+|            `a && b`, `a \|\| b`, `!x`             | And/Or/Not. (Boolean operation.)                            |
 |                      `a = b`                      | Simple assignment.                                          |
 |                     `a += b`                      | Performs `a = a + b`.                                       |
 |                     `a -= b`                      | Performs `a = a - b`.                                       |
 |                     `a *= b`                      | Performs `a = a * b`.                                       |
 |                     `a /= b`                      | Performs `a = a / b`.                                       |
 |                     `a &= b`                      | Performs `a = a & b`.                                       |
-|                     `a |= b`                      | Performs `a = a | b`.                                       |
+|                     `a \|= b`                     | Performs `a = a | b`.                                       |
 |                     `a ^= b`                      | Performs `a = a ^ b`.                                       |
 
 ### Callback Invocation
@@ -60,10 +60,10 @@ if (condition) {
 ## Example Code
 
 ```txt
-greeting_prefix = 'hello';
+prefix = 'hello';
 
 greet = @(name) {
-    print(greeting_prefix, ' ', name);
+    print(prefix, ' ', name);
 };
 
 greet('world'); `Prints "hello world".`;
