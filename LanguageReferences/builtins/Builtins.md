@@ -23,6 +23,32 @@ Inject help information into specific target.
 |   `NaN`    | `number`  |
 |   `null`   |  `null`   |
 
+### Placeholder
+
+There's one more built-in variable: `_`,
+which is a magic variable in `hxs`.
+Whenever a sentence(an expression separated by semicolons) is evaluated,
+the result will be stored in `_`.
+(`_` is initially `null`.)
+For example,
+
+```txt
+a = _;
+x = 2;
+b = _ + _;
+c = String.join('c', _);
+"---------------------+
+| Now, a becomes null |
+|      b becomes 4    |
+|      c becomes 'c4' |
++---------------------";
+```
+
+The placeholder is useful in certain cases,
+where you just want to store something temporarily.
+However, if you need to store some value for future use,
+using ordinary variables should be a better choice.
+
 ## Built-in Dicts
 
 These built-in dicts are namespaces with separate documentations:
