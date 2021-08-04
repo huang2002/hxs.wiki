@@ -59,6 +59,7 @@ These built-in dicts are namespaces with separate documentations:
 |  `Array`   |    [Array](Array)    |
 |   `Dict`   |     [Dict](Dict)     |
 | `Function` | [Function](Function) |
+|  `Number`  |   [Number](Number)   |
 |   `Math`   |     [Math](Math)     |
 
 ## Built-in Functions
