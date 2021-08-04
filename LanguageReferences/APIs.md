@@ -84,6 +84,8 @@ export declare namespace Utils {
 
     const toDisplay: (value: ContextValue, shallow?: boolean | undefined) => string;
 
+    const getOperatorSymbol: (node: OperatorNode) => string;
+
 }
 
 /**
@@ -108,6 +110,7 @@ export declare const createInlineFunction: SyntaxHandler;
 export interface OperatorDefinition {
     symbol: string;
     priority: number;
+    ltr: boolean;
     handler: SyntaxHandler;
 }
 
