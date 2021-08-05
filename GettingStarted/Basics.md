@@ -108,6 +108,24 @@ foo();
 Now, after function `foo` has been executed, variable `x` becomes `1`
 and `str` becomes available both inside and outside the function.
 
+### Expressions
+
+Expressions are actually simplified functions.
+They are created using `(argList...) => ( expression )` syntax
+and this syntax creates real functions in deed.
+The difference is that only `arguments` is available inside
+and the evaluation result of the expression body is returned directly.
+
+Expressions are useful when you just want to create a simple function
+which only does some calculation and returns the result. For example,
+
+```txt
+double = (x) => (x * 2);
+a = [0, 1, 2];
+b = Array.map(a, double);
+"b becomes [0, 2, 4] now.";
+```
+
 ## Arrays
 
 Arrays are commonly used to store a sequence of values.
