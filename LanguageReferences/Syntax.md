@@ -13,7 +13,7 @@ and expressions should be separated by semicolons.
 
 |                      Pattern                      | Description                                                 |
 |:-------------------------------------------------:|:------------------------------------------------------------|
-|            `@(argList...) { body... }`            | Create an inline argument.                                  |
+|            `@(argList...) { body... }`            | Create an inline function.                                  |
 |                    `dict.key`                     | Property access.                                            |
 |                `function(argList)`                | Normal function invocation.                                 |
 |                  `(expression)`                   | Expression evaluation.                                      |

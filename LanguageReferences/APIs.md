@@ -107,6 +107,11 @@ export declare const createFunctionHandler: (minArgCount: number, maxArgCount: n
  */
 export declare const createInlineFunction: SyntaxHandler;
 
+/**
+ * Create an expression from source code.
+ */
+export declare const createInlineExpression: SyntaxHandler;
+
 export interface OperatorDefinition {
     symbol: string;
     priority: number;
