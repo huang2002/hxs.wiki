@@ -71,7 +71,7 @@ Inside each function, there are some pre-defined variables:
 |   `return`    | A function which enables you to return some value and/or stops the execution of the function |
 |   `forward`   | See below.                                                                                   |
 
-## Forward Variables
+### Forward Variables
 
 By default, functions have separate variable scopes
 and all operations inside functions can't modify outside variables.
