@@ -53,3 +53,9 @@ stores them in variables specified by `names`.
 When option `loose` is false(default),
 errors will be raised if there are more names than available values;
 otherwise, excess names result in `null` values.
+
+## remove
+
+> Dict.remove(dict, key)
+
+Remove specific property whose key equals the given one.
