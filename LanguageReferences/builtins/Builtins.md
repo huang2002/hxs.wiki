@@ -79,6 +79,24 @@ See [Basics#Variables](Basics#variables)
 Returns a string(`'number'`/`'string'`/`'boolean'`/`'function'`/`'null'`/`'array'`/`'dict'`)
 according to the type of the given value.
 
+### set
+
+> set(array_or_dict, index_or_key, value)
+
+A utility function that combines `Array.set` and `Dict.set`.
+
+### remove
+
+> remove(array_or_dict, index_or_key)
+
+A utility function that combines `Array.remove` and `Dict.remove`.
+
+### sizeOf
+
+> sizeOf(array_or_string)
+
+A utility function that combines `Array.sizeOf` and `String.sizeOf`.
+
 ### print
 
 > print(data...)
@@ -123,3 +141,15 @@ according to the following rules:
 - If the value is a number, return `false` if it is zero and return `true` otherwise;
 - If the value is a string, return `false` if it is empty and return `true` otherwise;
 - Return `true` otherwise(function/array/dict).
+
+### shortcuts
+
+These are builtin shortcuts:
+
+| shortcut  |     source      |
+|:---------:|:---------------:|
+| `forEach` | `Array.forEach` |
+|   `map`   |   `Array.map`   |
+| `filter`  | `Array.filter`  |
+|  `join`   |  `String.join`  |
+|  `keys`   |   `Dict.keys`   |
