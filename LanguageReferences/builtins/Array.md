@@ -119,3 +119,47 @@ Sorts the given array according to the given comparing function.
 Two elements are swapped when the comparing function returns a positive value.
 The default comparing function sorts elements in ascending order.
 (Using `Array.prototype.sort` in JavaScript source code.)
+
+## forEach
+
+> Array.forEach(array, callback)
+
+Iterates `array` and invokes `callback` on each element.
+The callback is provided with 3 arguments: element, index and `array`.
+
+## map
+
+> Array.map(array, callback)
+
+Maps `array` to a new one, where new elements are returned by `callback`.
+(The original array won't be modified.)
+The callback is provided with 3 arguments: element, index and `array`.
+
+For example,
+
+```txt
+a = [1, 2, 3];
+b = Array.map(a, @(x) {
+    return(2 ** x);
+});
+"b becomes [2, 4, 8] here.";
+```
+
+## filter
+
+> Array.filter(array, callback)
+
+Filters `array` and returns a new array representing the result.
+(Elements are kept only when `callback` returns `true`;
+The original array won't be modified.)
+The callback is provided with 3 arguments: element, index and `array`.
+
+For example,
+
+```txt
+a = [1, 2, 3];
+b = Array.map(a, @(x) {
+    return((x & 1) == 1); "odd";
+});
+"b becomes [1, 3] here.";
+```
