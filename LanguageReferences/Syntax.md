@@ -21,7 +21,7 @@ and expressions should be separated by semicolons.
 |    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                    |
 |            `[element0, element1, ...]`            | Array creation.                                             |
 |              `function { body... }`               | Callback invocation. (See [below](#callback-invocation))    |
-|               `{ key: value, ... }`               | Dict creation.                                              |
+|              `{ key -> value, ... }`              | Dict creation.                                              |
 |                      `#word`                      | Single-word string creation. (e.g., `#i` equals `'i'`)      |
 |                     `a ** b`                      | Exponent. ($a^b$)                                           |
 | `a + b`, `a - b`, `a * b`, `a / b`, `a % b`, `-x` | Addition/Substraction/Product/Division/Mod/Opposite number. |

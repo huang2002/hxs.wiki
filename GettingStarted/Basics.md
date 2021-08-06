@@ -159,7 +159,7 @@ where each key(string) maps to a specific value(anything).
 You can create dicts using `{ key: value, ... }` syntax:
 
 ```txt
-my_dict = { #a: 0, #b: 'blahblah', };
+my_dict = { #a -> 0, #b -> 'blahblah', };
 ```
 
 There are many built-in dicts, like namespace `Dict`,

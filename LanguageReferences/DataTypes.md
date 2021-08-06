@@ -111,10 +111,10 @@ myArray = [0, '1', [`arrays can contain anything, even arrays!`]];
 
 Dictionaries map keys(strings) to values(anything).
 You can create a dict by using a pair of brackets containing dict entries
-in form of `key: value` pairs (separated by commas):
+in form of `key -> value` pairs (separated by commas):
 
 ```txt
-{ #a: 0, #foo: 'bar' }
+{ #a -> 0, #foo -> 'bar' }
 ```
 
 ## Type Convertion
