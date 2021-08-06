@@ -67,6 +67,7 @@ Inside each function, there are some pre-defined variables:
 
 | Variable Name | Description                                                                                  |
 |:-------------:|:---------------------------------------------------------------------------------------------|
+|    `this`     | A value provided by invoker.                                                                 |
 |  `arguments`  | An array containing all arguments.                                                           |
 |   `return`    | A function which enables you to return some value and/or stops the execution of the function |
 |   `forward`   | See below.                                                                                   |

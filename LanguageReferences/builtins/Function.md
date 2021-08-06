@@ -2,6 +2,6 @@
 
 ## invoke
 
-> Function.invoke(function, args)
+> Function.invoke(function, args, thisArg = null)
 
-Invoke the given function with specific arguments(args).
+Invoke the given function with specific arguments(args) and `thisArg`.
