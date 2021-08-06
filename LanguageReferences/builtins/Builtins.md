@@ -97,6 +97,12 @@ A utility function that combines `Array.remove` and `Dict.remove`.
 
 A utility function that combines `Array.sizeOf` and `String.sizeOf`.
 
+### slice
+
+> slice(array_or_string, begin = 0, end = sizeOf(array_or_string))
+
+A utility function that combines `Array.slice` and `String.slice`.
+
 ### print
 
 > print(data...)
