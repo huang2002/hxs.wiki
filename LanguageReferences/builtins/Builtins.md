@@ -146,10 +146,12 @@ according to the following rules:
 
 These are builtin shortcuts:
 
-| shortcut  |     source      |
-|:---------:|:---------------:|
-| `forEach` | `Array.forEach` |
-|   `map`   |   `Array.map`   |
-| `filter`  | `Array.filter`  |
-|  `join`   |  `String.join`  |
-|  `keys`   |   `Dict.keys`   |
+| shortcut  |      source       |
+|:---------:|:-----------------:|
+| `forEach` |  `Array.forEach`  |
+|   `map`   |    `Array.map`    |
+| `filter`  |  `Array.filter`   |
+|  `join`   |   `String.join`   |
+|  `keys`   |    `Dict.keys`    |
+| `invoke`  | `Function.invoke` |
+|  `bind`   |  `Function.bind`  |
