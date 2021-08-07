@@ -45,12 +45,26 @@ delete(#str);
 
 ## Functions
 
+To create a function, use syntax `@(...) { ... }`:
+
+```txt
+greet = @(prefix, name = 'world') {
+    print(prefix, ', ', name, '!');
+};
+```
+
+Here, arguments are defined in the paretheses as a list of words.
+You can also use `arg_name = default_value` to set defaults.
+(Arguments with defaults become optional
+and they must be after normal(required) ones.)
+
 Functions can be invoked in two ways:
 
 1. Using a pair of paratheses containing arguments:
 
     ```txt
-    print('hello', ' ', 'world');
+    greet('hello', 'hxs');
+    greet('hello');
     ```
 
 2. Using a pair of brackets containing a code block
@@ -126,6 +140,8 @@ a = [0, 1, 2];
 b = Array.map(a, double);
 "b becomes [0, 2, 4] now.";
 ```
+
+Optional arguments (with defaults) are also supported in expressions.
 
 ## Arrays
 
