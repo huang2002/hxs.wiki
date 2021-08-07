@@ -159,5 +159,6 @@ These are builtin shortcuts:
 | `filter`  |  `Array.filter`   |
 |  `join`   |   `String.join`   |
 |  `keys`   |    `Dict.keys`    |
+| `assign`  |   `Dict.assign`   |
 | `invoke`  | `Function.invoke` |
 |  `bind`   |  `Function.bind`  |

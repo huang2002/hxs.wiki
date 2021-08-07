@@ -59,3 +59,11 @@ otherwise, excess names result in `null` values.
 > Dict.remove(dict, key)
 
 Remove specific property whose key equals the given one.
+
+## assign
+
+> Dict.assign(dict, props, allow_overwrite = true)
+
+Assign `props` to `dict`. (Modifies `dict`, but not `props`.)
+If `allow_overwrite` is `false`,
+then only properties that are not defined in `dict` but are defined in `props` are set.
