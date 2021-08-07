@@ -64,7 +64,7 @@ These built-in dicts are namespaces with separate documentations:
 
 ## Built-in Functions
 
-### if/for/while
+### if/for/while/raise/try
 
 See [Process Control](ProcessControl).
 

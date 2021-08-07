@@ -90,3 +90,31 @@ to control the loop process if needed:
 |:------------------:|:----------------------------------|
 |    `continue()`    | Skip current iteration.           |
 |     `break()`      | Exit the entire loop immediately. |
+
+## Error Handling
+
+Errors occur when something goes wrong.
+You can also raise errors on demand using `raise`:
+
+```txt
+greet = @(name) {
+    if (typeOf(name) != 'string') {
+        raise('expect a string as name!');
+    };
+    print('hello, ', name, '!');
+};
+```
+
+To handle errors, use `try`:
+
+```txt
+try {
+    greet(someone);
+} (err) {
+    "Here `err` stores the error message we received.";
+    print('Oops!');
+    print(err);
+};
+```
+
+Note that `try` catches all errors, including internal ones.
