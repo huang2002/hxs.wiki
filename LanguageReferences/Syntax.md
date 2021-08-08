@@ -35,9 +35,15 @@ and expressions should be separated by semicolons.
 |                     `a -= b`                      | Performs `a = a - b`.                                       |
 |                     `a *= b`                      | Performs `a = a * b`.                                       |
 |                     `a /= b`                      | Performs `a = a / b`.                                       |
+|                     `a %= b`                      | Performs `a = a % b`.                                       |
+|                     `a **= b`                     | Performs `a = a ** b`.                                      |
 |                     `a &= b`                      | Performs `a = a & b`.                                       |
 |                     `a \|= b`                     | Performs `a = a \| b`.                                      |
 |                     `a ^= b`                      | Performs `a = a ^ b`.                                       |
+|                     `a <<= b`                     | Performs `a = a << b`.                                      |
+|                     `a >>= b`                     | Performs `a = a >> b`.                                      |
+|                     `a &&= b`                     | Performs `a = a && b`.                                      |
+|                     `a ||= b`                     | Performs `a = a || b`.                                      |
 
 ### Callback Invocation
 
