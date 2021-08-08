@@ -136,6 +136,8 @@ export declare const operatorPriorities: ReadonlyMap<string, number>;
 
 export declare const createBinaryOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
 
+export declare const createAdditionalAssignmentOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+
 export declare const builtins: ContextStore;
 
 /**
