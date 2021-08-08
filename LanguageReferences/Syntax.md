@@ -66,6 +66,33 @@ if (condition) {
 | `opt = value` | Optional argument definition. (With defaults.)                                          |
 |   `rest...`   | Rest argument definition. (Creates an array containing all the arguments that follows.) |
 
+## Expansion Syntax
+
+Expansion syntax is a special syntax
+which enables you to use syntax `...array_or_dict`
+to expand an array or dict in current place:
+
+- In function invocation:
+
+    ```txt
+    args = ['hello', ' ', 'world'];
+    print(...args, '!');
+    ```
+
+- In array creation:
+
+    ```txt
+    a = [1, 2];
+    b = [0, ...a];
+    ```
+
+- In dict creation:
+
+    ```txt
+    foo = { #a -> 0 };
+    bar = { ...foo, #b -> 1 }
+    ```
+
 ## Example Code
 
 ```txt
