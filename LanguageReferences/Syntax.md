@@ -58,6 +58,14 @@ if (condition) {
 };
 ```
 
+## Argument Syntax
+
+|    Pattern    | Description                                                                             |
+|:-------------:|:----------------------------------------------------------------------------------------|
+|     `arg`     | Normal argument definition.                                                             |
+| `opt = value` | Optional argument definition. (With defaults.)                                          |
+|   `rest...`   | Rest argument definition. (Creates an array containing all the arguments that follows.) |
+
 ## Example Code
 
 ```txt
