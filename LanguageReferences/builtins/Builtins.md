@@ -103,6 +103,12 @@ A utility function that combines `Array.sizeOf` and `String.sizeOf`.
 
 A utility function that combines `Array.slice` and `String.slice`.
 
+### clone
+
+> clone(array_or_dict, index_or_key)
+
+A utility function that combines `Array.clone` and `Dict.clone`.
+
 ### print
 
 > print(data...)
