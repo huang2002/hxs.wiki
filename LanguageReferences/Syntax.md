@@ -16,7 +16,7 @@ and expressions should be separated by semicolons.
 |            `@(argList...) { body... }`            | Create an inline function.                                  |
 |         `(argList...) => ( expression )`          | Create an inline expression.                                |
 |                    `dict.key`                     | Property access.                                            |
-|                `function(argList)`                | Normal function invocation.                                 |
+|              `function(argList...)`               | Normal function invocation.                                 |
 |                  `(expression)`                   | Expression evaluation.                                      |
 |    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                    |
 |            `[element0, element1, ...]`            | Array creation.                                             |
@@ -69,11 +69,9 @@ if (condition) {
 ## Example Code
 
 ```txt
-prefix = 'hello';
-
-greet = @(name) {
-    print(prefix, ' ', name);
+greet = @(greeting, name = 'world') {
+    print(greeting, ' ', name);
 };
 
-greet('world'); `Prints "hello world".`;
+greet('hello'); `Prints "hello world".`;
 ```
