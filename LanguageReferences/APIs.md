@@ -80,9 +80,9 @@ export declare namespace Utils {
 
     const injectHelp: <T>(helpInfo: string, target: T) => T;
 
-    const toString: (value: ContextValue, shallow?: boolean) => string;
+    const toString: (value: ContextValue, previewSize?: number, previewIndent?: string) => string;
 
-    const toDisplay: (value: ContextValue, shallow?: boolean | undefined) => string;
+    const toDisplay: (value: ContextValue, previewSize?: number | undefined, previewIndent?: string | undefined) => string;
 
     const getOperatorSymbol: (node: OperatorNode) => string;
 

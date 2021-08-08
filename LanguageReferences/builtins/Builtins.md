@@ -130,7 +130,7 @@ according to the following rules:
 
 ### string
 
-> string(value)
+> string(value, preview_size = 10, preview_indent = '  ')
 
 Built-in function `string` converts the given value to a string
 according to the following rules:
@@ -138,9 +138,38 @@ according to the following rules:
 - If the value is already a string, wrap it with proper quotes and return it;
 - If the value is a number, return its default string representation;
 - If the value is a boolean, return `'true'` if it is `true` and return `'false'` otherwise;
-- If the value is an array, return it in `(size: X) [...]` format;
-- If the value is a function, return `'<function>'`;
-- If the value is a dict, return `'<dict>'`;
+- If the value is an array, return it in preview format;
+- If the value is a dict, return it in preview format;
+- If the value is a function, return `'<function>'`.
+
+#### Preview Format
+
+When arrays/dicts are converted into strings,
+they are displayed as preview format.
+The option `preview_size` specifies how many elements/entries are displayed.
+(The rest will be omitted and `...` wil be shown.)
+The option `preview_indent` sets the indentation string of preview display.
+When `preview_size` is a non-positive value,
+`'<array>'`/`'<dict>'` will be displayed instead;
+Otherwise, arrays are displayed as:
+
+```txt
+(size: X) [
+    element0,
+    element1,
+    ...
+]
+```
+
+And dicts are displayed as:
+
+```txt
+(size: X) {
+    key0 -> value0,
+    key1 -> value1,
+    ...
+}
+```
 
 ### boolean
 
