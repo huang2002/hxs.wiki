@@ -60,11 +60,14 @@ if (condition) {
 
 ## Argument Syntax
 
-|    Pattern    | Description                                                                             |
-|:-------------:|:----------------------------------------------------------------------------------------|
-|     `arg`     | Normal argument definition.                                                             |
-| `opt = value` | Optional argument definition. (With defaults.)                                          |
-|   `rest...`   | Rest argument definition. (Creates an array containing all the arguments that follows.) |
+When defining argument list in functions/expression,
+you can use the following patterns:
+
+|    Pattern    | Description                                                                  |
+|:-------------:|:-----------------------------------------------------------------------------|
+|     `arg`     | Normal argument. (required)                                                  |
+| `opt = value` | Optional argument. (with defaults)                                           |
+|   `rest...`   | Rest argument. (Creates an array containing all the arguments that follows.) |
 
 ## Expansion Syntax
 
