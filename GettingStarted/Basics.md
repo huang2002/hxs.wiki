@@ -55,8 +55,20 @@ greet = @(prefix, name = 'world') {
 
 Here, arguments are defined in the paretheses as a list of words.
 You can also use `arg_name = default_value` to set defaults.
-(Arguments with defaults become optional
-and they must be after normal(required) ones.)
+
+What's more, you can use syntax `rest_args...` to create a rest argument
+which creates an array containing all the arguments that follows:
+
+```txt
+sum = @(x, rest...) {
+    s = x;
+    if (sizeOf(rest) > 0) {
+        s += invoke(sum, rest);
+    };
+    return(s);
+};
+sum(1, 2, 3, 4, 5);
+```
 
 Functions can be invoked in two ways:
 
