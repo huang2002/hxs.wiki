@@ -140,7 +140,7 @@ and `str` becomes available both inside and outside the function.
 Expressions are actually simplified functions.
 They are created using `(argList...) => ( expression )` syntax
 and this syntax creates real functions in deed.
-The difference is that only `arguments` is available inside
+The difference is that only `arguments` and `this` is available inside
 and the evaluation result of the expression body is returned directly.
 
 Expressions are useful when you just want to create a simple function
