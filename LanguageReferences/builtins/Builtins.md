@@ -70,7 +70,11 @@ See [Process Control](ProcessControl).
 
 ### exist/delete
 
-See [Basics#Variables](Basics#variables)
+See [Basics#Variables](Basics#variables).
+
+### class
+
+See [Class Usage](ClassUsage).
 
 ### typeOf
 

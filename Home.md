@@ -5,6 +5,7 @@
 - [Usage](Usage)
 - [Basics](Basics)
 - [Process Control](ProcessControl)
+- [Class Usage](ClassUsage)
 - [Lib Usage](LibUsage)
 
 ## Language References
