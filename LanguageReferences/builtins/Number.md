@@ -18,3 +18,9 @@ Tells whether the given number is finite.
 > Number.isInteger(number)
 
 Tells whether the given number is an integer.
+
+## isNaN
+
+> Number.isNaN(number)
+
+Tells whether the given number is NaN.
