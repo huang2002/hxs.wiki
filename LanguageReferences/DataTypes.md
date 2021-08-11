@@ -34,6 +34,9 @@ These special numbers are given as built-in variables:
 | `Infinity` | Positive infinity. (`-Infinity` for negative infinity.)                          |
 |   `NaN`    | Not a number. (This occurs when some mathematical issues happen, e.g., `0 / 0`.) |
 
+Note that `NaN` isn't equal to any number, even itself.
+(Therefore, `NaN == NaN` is `false`.)
+
 ## String
 
 Strings are used to contain a series of characters.
