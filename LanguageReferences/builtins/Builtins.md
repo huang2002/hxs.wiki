@@ -113,6 +113,24 @@ A utility function that combines `Array.slice` and `String.slice`.
 
 A utility function that combines `Array.clone` and `Dict.clone`.
 
+### indexOf
+
+> indexOf(array_or_string, value_or_substring)
+
+A utility function that combines `Array.indexOf` and `String.indexOf`.
+
+### lastIndexOf
+
+> lastIndexOf(array_or_string, value_or_substring)
+
+A utility function that combines `Array.lastIndexOf` and `String.lastIndexOf`.
+
+### includes
+
+> includes(array_or_string, value_or_substring)
+
+A utility function that combines `Array.includes` and `String.includes`.
+
 ### print
 
 > print(data...)
