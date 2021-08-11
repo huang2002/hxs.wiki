@@ -201,3 +201,4 @@ These are builtin shortcuts:
 | `assign`  |   `Dict.assign`   |
 | `invoke`  | `Function.invoke` |
 |  `bind`   |  `Function.bind`  |
+|  `isNaN`  |  `Number.isNaN`   |
