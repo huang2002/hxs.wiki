@@ -24,3 +24,9 @@ Tells whether the given number is an integer.
 > Number.isNaN(number)
 
 Tells whether the given number is NaN.
+
+## parseInt
+
+> Number.parseInt(string, radix = 10)
+
+Parse an integer from a string.
