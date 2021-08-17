@@ -31,6 +31,7 @@ and expressions should be separated by semicolons.
 |                 `a << b`,`a >> b`                 | Left shift/Right shift. (Bit operation.)                               |
 |         `a & b`, `a \| b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                                       |
 |            `a && b`, `a \|\| b`, `!x`             | And/Or/Not. (Boolean operation.)                                       |
+|                     `a ?? b`                      | Evaluates to `a` if `a != null`; otherwise, evaluates to `b`.          |
 |                      `a = b`                      | Simple assignment.                                                     |
 |                     `a += b`                      | Performs `a = a + b`.                                                  |
 |                     `a -= b`                      | Performs `a = a - b`.                                                  |
