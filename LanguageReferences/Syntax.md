@@ -111,7 +111,8 @@ you can use the following patterns:
 |    Pattern    | Description                                                                  |
 |:-------------:|:-----------------------------------------------------------------------------|
 |     `arg`     | Normal argument. (required)                                                  |
-| `opt = value` | Optional argument. (with defaults)                                           |
+|    `opt?`     | Optional argument. (default to `null`)                                       |
+| `opt = value` | Optional argument. (with explicit defaults)                                  |
 |   `rest...`   | Rest argument. (Creates an array containing all the arguments that follows.) |
 
 ## Expansion Syntax
