@@ -72,6 +72,13 @@ See [Process Control](ProcessControl).
 
 See [Basics#Variables](Basics#variables).
 
+### getContextStore
+
+> getContextStore()
+
+Returns current context store.
+(A dict that stores all the variables in current scope.)
+
 ### class
 
 See [Class Usage](ClassUsage).
