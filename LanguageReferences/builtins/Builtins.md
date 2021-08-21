@@ -85,49 +85,49 @@ according to the type of the given value.
 
 ### set
 
-> set(array_or_dict, index_or_key, value)
+> set(arrayOrDict, indexOrKey, value)
 
 A utility function that combines `Array.set` and `Dict.set`.
 
 ### remove
 
-> remove(array_or_dict, index_or_key)
+> remove(arrayOrDict, indexOrKey)
 
 A utility function that combines `Array.remove` and `Dict.remove`.
 
 ### sizeOf
 
-> sizeOf(array_or_string)
+> sizeOf(arrayOrString)
 
 A utility function that combines `Array.sizeOf` and `String.sizeOf`.
 
 ### slice
 
-> slice(array_or_string, begin = 0, end = sizeOf(array_or_string))
+> slice(arrayOrString, begin = 0, end = sizeOf(arrayOrString))
 
 A utility function that combines `Array.slice` and `String.slice`.
 
 ### clone
 
-> clone(array_or_dict, index_or_key)
+> clone(arrayOrDict, indexOrKey)
 
 A utility function that combines `Array.clone` and `Dict.clone`.
 
 ### indexOf
 
-> indexOf(array_or_string, value_or_substring)
+> indexOf(arrayOrString, valueOrSubstring)
 
 A utility function that combines `Array.indexOf` and `String.indexOf`.
 
 ### lastIndexOf
 
-> lastIndexOf(array_or_string, value_or_substring)
+> lastIndexOf(arrayOrString, valueOrSubstring)
 
 A utility function that combines `Array.lastIndexOf` and `String.lastIndexOf`.
 
 ### includes
 
-> includes(array_or_string, value_or_substring)
+> includes(arrayOrString, valueOrSubstring)
 
 A utility function that combines `Array.includes` and `String.includes`.
 
@@ -152,7 +152,7 @@ according to the following rules:
 
 ### string
 
-> string(value, preview_size = 10, preview_indent = '  ')
+> string(value, previewSize = 10, previewIndent = '  ')
 
 Built-in function `string` converts the given value to a string
 according to the following rules:
@@ -168,10 +168,10 @@ according to the following rules:
 
 When arrays/dicts are converted into strings,
 they are displayed as preview format.
-The option `preview_size` specifies how many elements/entries are displayed.
+The option `previewSize` specifies how many elements/entries are displayed.
 (The rest will be omitted and `...` wil be shown.)
-The option `preview_indent` sets the indentation string of preview display.
-When `preview_size` is a non-positive value,
+The option `previewIndent` sets the indentation string of preview display.
+When `previewSize` is a non-positive value,
 `'<array>'`/`'<dict>'` will be displayed instead;
 Otherwise, arrays are displayed as:
 

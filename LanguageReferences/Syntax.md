@@ -118,7 +118,7 @@ you can use the following patterns:
 ## Expansion Syntax
 
 Expansion syntax is a special syntax
-which enables you to use syntax `...array_or_dict`
+which enables you to use syntax `...arrayOrDict`
 to expand an array or dict in current place:
 
 - In function invocation:

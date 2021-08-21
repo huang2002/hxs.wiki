@@ -14,7 +14,7 @@ Variables are used to store specific values.
 In `hxs`, variables are defined using syntax pattern `a = b`:
 
 ```txt
-my_name = 'hxs';
+myName = 'hxs';
 ```
 
 Variable names can consist of arbitrary letters, underscores(`_`) and digits,
@@ -54,9 +54,9 @@ greet = @(prefix, name = 'world') {
 ```
 
 Here, arguments are defined in the paretheses as a list of words.
-You can also use `arg_name = default_value` to set defaults.
+You can also use `argName = defaultValue` to set defaults.
 
-What's more, you can use syntax `rest_args...` to create a rest argument
+What's more, you can use syntax `restArgs...` to create a rest argument
 which creates an array containing all the arguments that follows:
 
 ```txt
@@ -161,10 +161,10 @@ Arrays are commonly used to store a sequence of values.
 To create an array, use braces, `Array.create` or `Array.of`:
 
 ```txt
-array_size = 3;
-init_value = 0;
+arraySize = 3;
+initValue = 0;
 print([0, 1, 2]);
-print(Array.create(array_size, init_value));
+print(Array.create(arraySize, initValue));
 print(Array.of('a', 'b', 'c'));
 ```
 
@@ -172,9 +172,9 @@ Then, use index access operation to access values at specific index:
 (indices starts from 0; negative ones means counting from the last to the first)
 
 ```txt
-my_array = ['a', 'b', 'c'];
-print(my_array[0]); `Prints "a"`;
-print(my_array[-1]); `Prints "c"`;
+myArray = ['a', 'b', 'c'];
+print(myArray[0]); `Prints "a"`;
+print(myArray[-1]); `Prints "c"`;
 ```
 
 Or use `Array.*` functions to modify your array. (See [Array](Array).)
@@ -187,14 +187,14 @@ where each key(string) maps to a specific value(anything).
 You can create dicts using `{ key: value, ... }` syntax:
 
 ```txt
-my_dict = { #a -> 0, #b -> 'blahblah', };
+myDict = { #a -> 0, #b -> 'blahblah', };
 ```
 
 There are many built-in dicts, like namespace `Dict`,
 and you can also use `Dict.create` to create a dict:
 
 ```txt
-another_dict = Dict.create([
+anotherDict = Dict.create([
     [#a, 0],
     [#b, 'blahblah'],
 ]);
@@ -204,10 +204,10 @@ After a dict is created, use `Dict.set` to set its properties
 and use key access syntax or `Dict.get` to get them:
 
 ```txt
-Dict.set(my_dict, #baz, ['a', 'b', 'c']);
-print(my_dict.a);
-print(my_dict[#b]);
-print(Dict.get(my_dict, #baz));
+Dict.set(myDict, #baz, ['a', 'b', 'c']);
+print(myDict.a);
+print(myDict[#b]);
+print(Dict.get(myDict, #baz));
 ```
 
 See [Dict](Dict) for more APIs.

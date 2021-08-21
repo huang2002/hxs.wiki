@@ -62,8 +62,8 @@ Remove specific property whose key equals the given one.
 
 ## assign
 
-> Dict.assign(dict, props, allow_overwrite = true)
+> Dict.assign(dict, props, allowOverwrite = true)
 
 Assign `props` to `dict`. (Modifies `dict`, but not `props`.)
-If `allow_overwrite` is `false`,
+If `allowOverwrite` is `false`,
 then only properties that are not defined in `dict` but are defined in `props` are set.

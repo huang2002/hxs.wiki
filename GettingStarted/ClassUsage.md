@@ -8,7 +8,7 @@ and you can also define a function called `__init` as initializer.
 A function will be returned as a class factory,
 and you can invoke it (with arguments for initializer) to get object instances.
 To extend another class,
-use `invoke(base_class, [init_args...], this);` in your initializer.
+use `invoke(baseClass, [initArgs...], this);` in your initializer.
 
 Inside all the functions (including `__init`) defined in description dict,
 you can use `this` to interact with the object instance
