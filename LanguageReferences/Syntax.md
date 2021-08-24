@@ -28,7 +28,7 @@ and expressions should be separated by semicolons.
 | `a + b`, `a - b`, `a * b`, `a / b`, `a % b`, `-x` | Addition/Substraction/Product/Division/Mod/Opposite number.            |
 |        `a < b`,`a > b`, `a <= b`, `a >= b`        | Comparison. (Numbers only.)                                            |
 |                `a == b`, `a != b`                 | Comparison. (Any value.)                                               |
-|                 `a << b`,`a >> b`                 | Left shift/Right shift. (Bit operation.)                               |
+|           `a << b`,`a >> b`, `a >>> b`            | Left shift/Right shift/Unsigned right shift. (Bit operation.)          |
 |         `a & b`, `a \| b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                                       |
 |            `a && b`, `a \|\| b`, `!x`             | And/Or/Not. (Boolean operation.)                                       |
 |                     `a ?? b`                      | Evaluates to `a` if `a != null`; otherwise, evaluates to `b`.          |
@@ -44,6 +44,7 @@ and expressions should be separated by semicolons.
 |                     `a ^= b`                      | Performs `a = a ^ b`.                                                  |
 |                     `a <<= b`                     | Performs `a = a << b`.                                                 |
 |                     `a >>= b`                     | Performs `a = a >> b`.                                                 |
+|                    `a >>>= b`                     | Performs `a = a >>> b`.                                                |
 |                     `a &&= b`                     | Performs `a = a && b`.                                                 |
 |                    `a \|\|= b`                    | Performs `a = a \|\| b`.                                               |
 |                     `a ??= b`                     | Performs `a = a ?? b`.                                                 |
