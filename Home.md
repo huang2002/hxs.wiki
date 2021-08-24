@@ -6,12 +6,11 @@
 - [Basics](Basics)
 - [Process Control](ProcessControl)
 - [Class Usage](ClassUsage)
-- [Lib Usage](LibUsage)
+- [Module Usage](ModuleUsage)
 
 ## Language References
 
 - [Data Types](DataTypes)
 - [Syntax](Syntax)
 - [Builtins](Builtins)
-- [Libs](Libs)
 - [APIs](APIs)

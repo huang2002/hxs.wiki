@@ -21,6 +21,7 @@ Actions:
 
 Options:
   --encoding, -e <value>     The encoding of input file (default: utf8)
+  --module, -m               Enable module imports
   --help, -h                 Print help info
 
 ```

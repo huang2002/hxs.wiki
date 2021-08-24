@@ -27,9 +27,17 @@ export declare type ValueNode = ASTNodeTemplate<'value', {
 
 export declare type SyntaxNode = ASTNode | ValueNode;
 
+/**
+ * absolutePath -> exports
+ */
+export declare type ResolvedModules = Record<string, Dict>;
+
 export interface ScriptContext {
     store: Dict;
+    exports: Dict;
+    resolvedModules: ResolvedModules;
     source: string;
+    basePath: string;
 }
 
 export declare type SyntaxHandler = (buffer: SyntaxNode[], index: number, context: ScriptContext) => void;

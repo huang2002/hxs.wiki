@@ -83,6 +83,10 @@ Returns current context store.
 
 See [Class Usage](ClassUsage).
 
+### import/export/getExports
+
+See [Module Usage](ModuleUsage).
+
 ### typeOf
 
 > typeOf(value)
