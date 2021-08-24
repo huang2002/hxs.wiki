@@ -86,15 +86,28 @@ export declare namespace Utils {
 
 }
 
+export interface ArgDefinition {
+    name: string;
+    required: boolean;
+    rest: boolean;
+    default: ContextValue;
+}
+
+export interface ArgList {
+    args: ArgDefinition[];
+    requiredCount: number;
+    restArg: string | null;
+}
+
 /**
  * Parse single argument declaration.
  */
-export declare const parseArg: (rawArgList: readonly SyntaxNode[], begin: number, end: number, context: ScriptContext) => string;
+export declare const parseArg: (rawArgList: readonly SyntaxNode[], begin: number, end: number, context: ScriptContext) => ArgDefinition;
 
 /**
  * Parse argument list.
  */
-export declare const parseArgList: (rawArgList: readonly SyntaxNode[], context: ScriptContext) => string[];
+export declare const parseArgList: (rawArgList: readonly SyntaxNode[], context: ScriptContext) => ArgList;
 
 export declare type FunctionCallback = (args: ContextValue[], referrer: SyntaxNode, context: ScriptContext) => ContextValue;
 
