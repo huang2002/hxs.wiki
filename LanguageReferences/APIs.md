@@ -21,8 +21,6 @@ export interface Dict {
     [HELP_SYMBOL]?: string;
 }
 
-export declare type ContextStore = Map<string, ContextValue>;
-
 export declare type ValueNode = ASTNodeTemplate<'value', {
     value: ContextValue;
 }>;
@@ -30,7 +28,7 @@ export declare type ValueNode = ASTNodeTemplate<'value', {
 export declare type SyntaxNode = ASTNode | ValueNode;
 
 export interface ScriptContext {
-    store: ContextStore;
+    store: Dict;
     source: string;
 }
 
@@ -76,7 +74,7 @@ export declare namespace Utils {
      * defined in context store and recover conflicting
      * variables after execution.
      */
-    const injectTemp: (store: ContextStore, variables: Dict, callback: () => void) => void;
+    const injectTemp: (store: Dict, variables: Dict, callback: () => void) => void;
 
     const injectHelp: <T>(helpInfo: string, target: T) => T;
 
@@ -138,7 +136,7 @@ export declare const createBinaryOperator: <T extends ContextValue, U extends Co
 
 export declare const createAdditionalAssignmentOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
 
-export declare const builtins: ContextStore;
+export declare const builtins: Dict;
 
 /**
  * Evalute a single node.
