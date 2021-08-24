@@ -23,7 +23,7 @@ You can also modify this dict to control the module exports.
 
 ## import
 
-> import(path, encoding = 'utf8')
+> import(path)
 
 `import` accepts a path relative to current file
 and returns the exports dict of that module.
