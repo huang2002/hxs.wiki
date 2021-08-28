@@ -119,15 +119,15 @@ never exists outside function `foo`.
 (Of course, `x` is `1` inside function `foo`.)
 
 If you want some variables to be available outside a function,
-you can use `forward` function to forward these variables
-to the outside: (This is done after current function finishes.)
+you can use `forward` function to forward these variables to the outside:
+(This is done immediately and undefined variable names  result in errors.)
 
 ```txt
 x = 0;
 foo = @() {
-    forward([#x, #str]);
     x = 1;
     str = 'hi';
+    forward([#x, #str]);
 };
 foo();
 ```
