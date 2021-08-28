@@ -171,9 +171,14 @@ export declare const evalBufferNode: (buffer: SyntaxNode[], index: number, refer
 
 export declare type OperatorNode = SymbolNode | SpanNode;
 
-export declare const getOperatorNodes: (buffer: SyntaxNode[], context: ScriptContext) => OperatorNode[];
+export declare type CompiledExpression = Readonly<{
+    buffer: SyntaxNode[];
+    operatorNodes: OperatorNode[];
+}>;
 
-export declare const executeOperatorNodes: (buffer: SyntaxNode[], operatorNodes: readonly OperatorNode[], context: ScriptContext) => ContextValue;
+export declare const compileExpression: (buffer: SyntaxNode[], context: ScriptContext) => CompiledExpression;
+
+export declare const evalCompiledExpression: (compiledExpression: CompiledExpression, context: ScriptContext, copyBuffers: boolean, optimizeOperators: boolean) => ContextValue;
 
 /**
  * Evalute an expression.
@@ -188,17 +193,17 @@ export declare type CompiledNodes = Readonly<{
 
 export declare const compileNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => CompiledNodes;
 
-export declare const evalCompiledNodes: (compiledNodes: CompiledNodes, context: ScriptContext, copyBuffers?: boolean) => import("../common").ContextValue;
+export declare const evalCompiledNodes: (compiledNodes: CompiledNodes, context: ScriptContext, copyBuffers: boolean, optimizeOperators: boolean) => ContextValue;
 
 /**
  * Evaluate the given nodes.
  */
-export declare const evalNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => import("../common").ContextValue;
+export declare const evalNodes: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => ContextValue;
 
 /**
  * Evalute an list.
  */
-export declare const evalList: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => (string | number | boolean | import("./common").Dict | import("./common").FunctionHandler<ContextValue> | ContextValue[] | null)[];
+export declare const evalList: (nodes: readonly SyntaxNode[], context: ScriptContext, begin?: number, end?: number) => ContextValue[];
 
 /**
  * Execute the given code.
