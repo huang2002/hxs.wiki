@@ -39,6 +39,8 @@ and all the imports share the same exports dict.
 The module functionalities are restricted by default
 and the implementation of `import` depends on runtime environment.
 To enable it in command line, use `--module` or `-m` flag.
+To check whether module functionalities are available,
+use `exist(#import)`, which returns `true` when `import` is available.
 
 ## Example
 
