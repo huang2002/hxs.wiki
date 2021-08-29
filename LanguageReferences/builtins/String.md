@@ -53,3 +53,15 @@ for the last time. Returns `-1` if the substring never occurs.
 > String.includes(string, substring)
 
 Returns a boolean telling whether the given string includes specific substring.
+
+## repeat
+
+> String.repeat(string, count)
+
+Returns a string repeating the given one.
+
+## codePointAt
+
+> String.codePointAt(string, index)
+
+Returns the code point at specific index of the string.
