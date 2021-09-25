@@ -84,6 +84,8 @@ export declare namespace Utils {
      */
     const injectTemp: (store: Dict, variables: Dict, callback: () => void) => void;
 
+    const extendContext: (context: ScriptContext, store: Dict) => ScriptContext;
+
     const injectHelp: <T>(helpInfo: string, target: T) => T;
 
     const toString: (value: ContextValue, previewSize?: number, previewIndent?: string) => string;
