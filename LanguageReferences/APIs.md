@@ -94,6 +94,8 @@ export declare namespace Utils {
 
     const getOperatorSymbol: (node: OperatorNode) => string;
 
+    const diffDict: (target: Dict, reference: Dict) => Dict;
+
 }
 
 export interface ArgDefinition {

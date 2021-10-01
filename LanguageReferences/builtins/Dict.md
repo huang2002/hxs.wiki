@@ -67,3 +67,10 @@ Remove specific property whose key equals the given one.
 Assign `props` to `dict`. (Modifies `dict`, but not `props`.)
 If `allowOverwrite` is `false`,
 then only properties that are not defined in `dict` but are defined in `props` are set.
+
+## diff
+
+> Dict.diff(target, reference)
+
+Returns a new dict containing the entries in `target`
+that are different from `reference`.
