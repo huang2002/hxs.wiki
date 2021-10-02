@@ -65,9 +65,10 @@ where entries can be
 
 > function {...}
 
-This is a special syntax rule that invokes specific function
-with a single callback. Code inside the brackets are transformed
-into a callback and are passed to the function as the only argument.
+This is a special syntax rule
+that invokes specific function with a single callback.
+Code inside the brackets will be transformed into a callback,
+which will be passed to the function as the only argument.
 The callback is similar to an anonymous function,
 but there are no separate variable scopes
 and pre-defined variables/functions like `arguments` and `return`.
