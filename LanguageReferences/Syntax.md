@@ -22,7 +22,7 @@ and expressions should be separated by semicolons.
 |    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                               |
 |            `[element0, element1, ...]`            | Array creation.                                                        |
 |              `function { body... }`               | Callback invocation. (See [Callback Invocation](#callback-invocation)) |
-|              `{ key -> value, ... }`              | Dict creation.                                                         |
+|              `{ key -> value, ... }`              | Dict creation. (See [Dict Creation](#dict-creation))                   |
 |                      `#word`                      | Single-word string creation. (e.g., `#i` equals `'i'`)                 |
 |                     `a ** b`                      | Exponent. ($a^b$)                                                      |
 | `a + b`, `a - b`, `a * b`, `a / b`, `a % b`, `-x` | Addition/Substraction/Product/Division/Mod/Opposite number.            |
@@ -48,6 +48,18 @@ and expressions should be separated by semicolons.
 |                     `a &&= b`                     | Performs `a = a && b`.                                                 |
 |                    `a \|\|= b`                    | Performs `a = a \|\| b`.                                               |
 |                     `a ??= b`                     | Performs `a = a ?? b`.                                                 |
+
+### Dict Creation
+
+> { key -> value, ... }
+
+To create a dict, use a pair of brackets
+and put your dict entries inside them,
+where entries can be
+
+- Key-value pairs: `#foo -> 'bar'`;
+- Name-only shortcuts: `#baz` (equal to `#baz -> baz`);
+- Expansion of another dict: `...dict` (See [Expansion Syntax](#expansion-syntax)).
 
 ### Callback Invocation
 
