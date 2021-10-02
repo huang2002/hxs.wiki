@@ -95,6 +95,14 @@ See [Module Usage](ModuleUsage).
 Returns a string(`'number'`/`'string'`/`'boolean'`/`'function'`/`'null'`/`'array'`/`'dict'`)
 according to the type of the given value.
 
+### same
+
+> same(a, b)
+
+Returns `true` if `a` is the same as `b`;
+(That is, `(a == b) || (isNaN(a) && isNaN(b))`.)
+returns `false` otherwise.
+
 ### set
 
 > set(arrayOrDict, indexOrKey, value)
