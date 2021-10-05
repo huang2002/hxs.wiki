@@ -21,9 +21,9 @@ _id = -1;
 
 Animal = class({
     #__init -> @(type = 'animal') {
-        forward([#_id]);
         set(this, #id, _id += 1);
         set(this, #type, type);
+        forward([#_id]);
     },
     #eat -> @(food) {
         print(this.type, '#', this.id, ' is eating ', food, '.');
