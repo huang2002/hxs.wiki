@@ -17,11 +17,11 @@ and expressions should be separated by semicolons.
 |         `(argList...) => ( expression )`          | Create an inline expression.                                           |
 |                    `dict.key`                     | Property access.                                                       |
 |                    `value:key`                    | Shortcut syntax. (See [Shortcut Syntax](#shortcut-syntax))             |
-|              `function(argList...)`               | Normal function invocation.                                            |
+|              `invocable(argList...)`              | Normal invocation.                                                     |
 |                  `(expression)`                   | Expression evaluation.                                                 |
 |    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                               |
 |            `[element0, element1, ...]`            | Array creation.                                                        |
-|              `function { body... }`               | Callback invocation. (See [Callback Invocation](#callback-invocation)) |
+|              `invocable { body... }`              | Callback invocation. (See [Callback Invocation](#callback-invocation)) |
 |              `{ key -> value, ... }`              | Dict creation. (See [Dict Creation](#dict-creation))                   |
 |                      `#word`                      | Single-word string creation. (e.g., `#i` equals `'i'`)                 |
 |                     `a ** b`                      | Exponent. ($a^b$)                                                      |
@@ -63,12 +63,12 @@ where entries can be
 
 ### Callback Invocation
 
-> function {...}
+> invocable {...}
 
 This is a special syntax rule
-that invokes specific function with a single callback.
+that invokes specific invocable with a single callback.
 Code inside the brackets will be transformed into a callback,
-which will be passed to the function as the only argument.
+which will be passed to the invocable as the only argument.
 The callback is similar to an anonymous function,
 but there are no separate variable scopes
 and pre-defined variables/functions like `arguments` and `return`.

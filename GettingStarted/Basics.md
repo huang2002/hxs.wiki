@@ -211,3 +211,22 @@ print(Dict.get(myDict, #baz));
 ```
 
 See [Dict](Dict) for more APIs.
+
+## Invocable Dict
+
+In `hxs`, a dict can also be invocable
+if it has a property called `__invoke`.
+(The property `__invoke` must be a function.
+If it is not, an error will be raised on invocation.)
+
+For example,
+
+```txt
+foo = {
+    #__invoke -> @(msg) {
+        print('foo.__invoke is invoked: ', msg);
+    },
+};
+
+foo('hello!'); "foo.__invoke is invoked: hello!";
+```

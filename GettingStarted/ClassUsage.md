@@ -4,13 +4,13 @@ In `hxs`, you can use built-in function `class`
 to create a factory for a class of objects(dicts in deed),
 which accepts a dict as class description.
 Common properties are defined in the description dict,
-and you can also define a function called `__init` as initializer.
+and you can also define an invocable called `__init` as initializer.
 A function will be returned as a class factory,
 and you can invoke it (with arguments for initializer) to get object instances.
 To extend another class,
 use `invoke(baseClass, [initArgs...], this);` in your initializer.
 
-Inside all the functions (including `__init`) defined in description dict,
+Inside all the functions(including `__init`) defined in description dict,
 you can use `this` to interact with the object instance
 on which the functions are called.
 

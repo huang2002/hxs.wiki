@@ -96,6 +96,10 @@ export declare namespace Utils {
 
     const diffDict: (target: Dict, reference: Dict) => Dict;
 
+    const isInvocable: (target: ContextValue) => boolean;
+
+    const invoke: (target: ContextValue, rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext, thisArg: ContextValue) => ContextValue;
+
 }
 
 export interface ArgDefinition {
