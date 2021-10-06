@@ -1,5 +1,11 @@
 # Array
 
+## __invoke
+
+> Array.__invoke(data...)
+
+Returns an array containing the given data as elements.
+
 ## create
 
 > Array.create(size = 0, init = null)

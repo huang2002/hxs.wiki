@@ -66,7 +66,7 @@ short strings that are usually used as variable names:
 foo = @(count) {
     str = '';
     for (#i, 0, count) {
-        s = String.join(s, i);
+        s = String(s, i);
     };
     print('str: ', str);
 };

@@ -158,14 +158,14 @@ Optional arguments (with defaults) are also supported in expressions.
 ## Arrays
 
 Arrays are commonly used to store a sequence of values.
-To create an array, use braces, `Array.create` or `Array.of`:
+To create an array, use braces, `Array` or `Array.create`:
 
 ```txt
 arraySize = 3;
 initValue = 0;
 print([0, 1, 2]);
+print(Array('a', 'b', 'c'));
 print(Array.create(arraySize, initValue));
-print(Array.of('a', 'b', 'c'));
 ```
 
 Then, use index access operation to access values at specific index:
@@ -177,24 +177,24 @@ print(myArray[0]); `Prints "a"`;
 print(myArray[-1]); `Prints "c"`;
 ```
 
-Or use `Array.*` functions to modify your array. (See [Array](Array).)
+And use `Array.*` functions to modify your array. (See [Array](Array).)
 
 ## Dicts
 
 Dicts(Dictionaries) are used to store paired values,
 where each key(string) maps to a specific value(anything).
 
-You can create dicts using `{ key: value, ... }` syntax:
+You can create dicts using `{ key -> value, ... }` syntax:
 
 ```txt
 myDict = { #a -> 0, #b -> 'blahblah', };
 ```
 
 There are many built-in dicts, like namespace `Dict`,
-and you can also use `Dict.create` to create a dict:
+and you can also use `Dict` to create a dict:
 
 ```txt
-anotherDict = Dict.create([
+anotherDict = Dict([
     [#a, 0],
     [#b, 'blahblah'],
 ]);

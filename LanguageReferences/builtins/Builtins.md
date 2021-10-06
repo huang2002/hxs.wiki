@@ -36,12 +36,12 @@ For example,
 a = _;
 x = 2;
 b = _ + _;
-c = String.join('c', _);
-"---------------------+
-| Now, a becomes null |
-|      b becomes 4    |
-|      c becomes 'c4' |
-+---------------------";
+c = String('c', _);
+"----------------------+
+| Now, a becomes null, |
+|      b becomes 4,    |
+|  and c becomes 'c4'. |
++----------------------";
 ```
 
 The placeholder is useful in certain cases,
@@ -229,14 +229,14 @@ according to the following rules:
 
 These are builtin shortcuts:
 
-| shortcut  |      source       |
-|:---------:|:-----------------:|
-| `forEach` |  `Array.forEach`  |
-|   `map`   |    `Array.map`    |
-| `filter`  |  `Array.filter`   |
-|  `join`   |   `String.join`   |
-|  `keys`   |    `Dict.keys`    |
-| `assign`  |   `Dict.assign`   |
-| `invoke`  | `Function.invoke` |
-|  `bind`   |  `Function.bind`  |
-|  `isNaN`  |  `Number.isNaN`   |
+|   Shortcut    |         Source         |
+|:-------------:|:----------------------:|
+|   `forEach`   |    `Array.forEach`     |
+|     `map`     |      `Array.map`       |
+|   `filter`    |     `Array.filter`     |
+|    `keys`     |      `Dict.keys`       |
+|   `assign`    |     `Dict.assign`      |
+| `isInvocable` | `Function.isInvocable` |
+|   `invoke`    |   `Function.invoke`    |
+|    `bind`     |    `Function.bind`     |
+|    `isNaN`    |     `Number.isNaN`     |

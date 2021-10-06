@@ -1,17 +1,17 @@
 # String
 
+## __invoke
+
+> String.__invoke(parts...)
+
+Joins the given parts and returns a new string as result.
+(The parts will be converted into strings automatically.)
+
 ## sizeOf
 
 > String.sizeOf(string)
 
 Returns the length of specific string.
-
-## join
-
-> String.join(parts...)
-
-Joins the given parts(converted into strings automatically)
-and returns a new string as result.
 
 ## toLowerCase
 

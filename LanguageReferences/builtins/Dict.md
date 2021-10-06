@@ -1,18 +1,13 @@
 # Dict
 
-## create
+## __invoke
 
-> Dict.create()
-
-Returns an empty dict.
-
-## from
-
-> Dict.from(entries)
+> Dict.__invoke(entries?)
 
 Returns a dict containing given entries.
 The entries must be a array of arrays,
 each of which contains a key(string) and a value.
+(Returns an empty dict if there are no entries given.)
 
 ## clone
 
