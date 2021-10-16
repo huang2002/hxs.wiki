@@ -55,6 +55,7 @@ These built-in dicts are namespaces with separate documentations:
 
 |    Name    |  Documentation Link  |
 |:----------:|:--------------------:|
+|  `Class`   |    [Class](Class)    |
 |  `String`  |   [String](String)   |
 |  `Array`   |    [Array](Array)    |
 |   `Dict`   |     [Dict](Dict)     |
@@ -79,10 +80,6 @@ See [Basics#Variables](Basics#variables).
 
 Returns current context store.
 (A dict that stores all the variables in current scope.)
-
-### class
-
-See [Class Usage](ClassUsage).
 
 ### import/export/getExports
 
@@ -229,14 +226,16 @@ according to the following rules:
 
 These are builtin shortcuts:
 
-|   Shortcut    |         Source         |
-|:-------------:|:----------------------:|
-|   `forEach`   |    `Array.forEach`     |
-|     `map`     |      `Array.map`       |
-|   `filter`    |     `Array.filter`     |
-|    `keys`     |      `Dict.keys`       |
-|   `assign`    |     `Dict.assign`      |
-| `isInvocable` | `Function.isInvocable` |
-|   `invoke`    |   `Function.invoke`    |
-|    `bind`     |    `Function.bind`     |
-|    `isNaN`    |     `Number.isNaN`     |
+|      Shortcut      |          Source          |
+|:------------------:|:------------------------:|
+|     `forEach`      |     `Array.forEach`      |
+|       `map`        |       `Array.map`        |
+|      `filter`      |      `Array.filter`      |
+|       `keys`       |       `Dict.keys`        |
+|      `assign`      |      `Dict.assign`       |
+|   `isInvocable`    |  `Function.isInvocable`  |
+|      `invoke`      |    `Function.invoke`     |
+|       `bind`       |     `Function.bind`      |
+|      `isNaN`       |      `Number.isNaN`      |
+| `getConstructorOf` | `Class.getConstructorOf` |
+|   `isInstanceOf`   |   `Class.isInstanceOf`   |

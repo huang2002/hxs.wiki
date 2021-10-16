@@ -6,6 +6,8 @@ export as namespace HXS;
 import { ASTNode, ASTNodeTemplate } from '3h-ast';
 
 export declare const HELP_SYMBOL: unique symbol;
+export declare const CONSTRUCTOR_SYMBOL: unique symbol;
+export declare const BASE_SYMBOL: unique symbol;
 
 export declare type ContextValue =
     | null
@@ -19,6 +21,8 @@ export declare type ContextValue =
 export interface Dict {
     [key: string]: ContextValue;
     [HELP_SYMBOL]?: string;
+    [CONSTRUCTOR_SYMBOL]?: ContextValue;
+    [BASE_SYMBOL]?: ContextValue;
 }
 
 export declare type ValueNode = ASTNodeTemplate<'value', {
@@ -75,6 +79,8 @@ export declare namespace Utils {
 
     const createValueNode: (value: ContextValue, referrer: SyntaxNode) => ValueNode;
 
+    const createRawArray: (array: ContextValue[], referrer: SyntaxNode) => SyntaxNode[];
+
     const replaceBuffer: (buffer: SyntaxNode[], start: number, width: number, replacement: SyntaxNode) => void;
 
     /**
@@ -99,6 +105,12 @@ export declare namespace Utils {
     const isInvocable: (target: ContextValue) => boolean;
 
     const invoke: (target: ContextValue, rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext, thisArg: ContextValue) => ContextValue;
+
+    const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
+
+    const getConstructorOf: (dict: Dict) => string | number | boolean | Dict | FunctionHandler<ContextValue> | ContextValue[] | null;
+
+    const isInstanceOf: (constructor: ContextValue, dict: Dict) => boolean;
 
 }
 

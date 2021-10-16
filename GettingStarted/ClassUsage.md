@@ -1,14 +1,13 @@
 # Class Usage
 
-In `hxs`, you can use built-in function `class`
-to create a factory for a class of objects(dicts in deed),
-which accepts a dict as class description.
-Common properties are defined in the description dict,
-and you can also define an invocable called `__init` as initializer.
-A function will be returned as a class factory,
-and you can invoke it (with arguments for initializer) to get object instances.
-To extend another class,
-use `invoke(baseClass, [initArgs...], this);` in your initializer.
+In `hxs`, you can use built-in dict [`Class`](Class)
+to create a factory for a class of objects(dicts in deed)
+by providing a dict as class description,
+where the common properties are defined.
+
+You can also define an invocable called `__init` as initializer.
+To extend another class, use [`Class.extend`](Class#extend)
+or execute `invoke(baseClass, baseArgs, this)` in your initializer.
 
 Inside all the functions(including `__init`) defined in description dict,
 you can use `this` to interact with the object instance
@@ -19,10 +18,10 @@ Here is an example:
 ```txt
 _id = -1;
 
-Animal = class({
+Animal = Class({
     #__init -> @(type = 'animal') {
-        set(this, #id, _id += 1);
-        set(this, #type, type);
+        this:set(#id, _id += 1);
+        this:set(#type, type);
         forward([#_id]);
     },
     #eat -> @(food) {
@@ -33,12 +32,11 @@ Animal = class({
     },
 });
 
-Human = class({
+Human = Class.extend(Animal, ['human'])({
     #__init -> @(name) {
-        invoke(Animal, ['human'], this); "extends Animal";
-        set(this, #name, name);
+        this:set(#name, name);
     },
-    #sleep -> @() { "override";
+    #sleep -> @() { "override `animal.sleep`";
         print('zzzzz.');
     },
     #speak -> @() {
@@ -55,3 +53,5 @@ peter.eat('meat');  "Prints: human#1 is eating meat.";
 peter.sleep();      "Prints: zzzzz.";
 peter.speak();      "Prints: This is Peter.";
 ```
+
+See [Class](Class) for more information.
