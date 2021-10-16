@@ -98,21 +98,13 @@ export declare namespace Utils {
 
     const toDisplay: (value: ContextValue, previewSize?: number | undefined, previewIndent?: string | undefined) => string;
 
-    const getOperatorSymbol: (node: OperatorNode) => string;
-
     const diffDict: (target: Dict, reference: Dict) => Dict;
 
-    const isInvocable: (target: ContextValue) => boolean;
-
-    const invoke: (target: ContextValue, rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext, thisArg: ContextValue) => ContextValue;
-
-    const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
-
-    const getConstructorOf: (dict: Dict) => string | number | boolean | Dict | FunctionHandler<ContextValue> | ContextValue[] | null;
-
-    const isInstanceOf: (constructor: ContextValue, dict: Dict) => boolean;
-
 }
+
+export const isInvocable: (target: ContextValue) => boolean;
+
+export const invoke: (target: ContextValue, rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext, thisArg: ContextValue) => ContextValue;
 
 export interface ArgDefinition {
     name: string;
@@ -158,6 +150,8 @@ export interface OperatorDefinition {
     handler: SyntaxHandler;
 }
 
+export const getOperatorSymbol: (node: OperatorNode) => string;
+
 /**
  * List of operator definitions.
  */
@@ -176,6 +170,12 @@ export declare const operatorPriorities: ReadonlyMap<string, number>;
 export declare const createBinaryOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
 
 export declare const createAdditionalAssignmentOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+
+export const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
+
+export const getConstructorOf: (dict: Dict) => string | number | boolean | Dict | FunctionHandler<ContextValue> | ContextValue[] | null;
+
+export const isInstanceOf: (constructor: ContextValue, dict: Dict) => boolean;
 
 export declare const builtins: Dict;
 
