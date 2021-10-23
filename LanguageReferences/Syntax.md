@@ -11,43 +11,44 @@ and expressions should be separated by semicolons.
 
 ## Rules
 
-|                      Pattern                      | Description                                                            |
-|:-------------------------------------------------:|:-----------------------------------------------------------------------|
-|            `@(argList...) { body... }`            | Create an inline function.                                             |
-|         `(argList...) => ( expression )`          | Create an inline expression.                                           |
-|                    `dict.key`                     | Property access.                                                       |
-|                    `value:key`                    | Shortcut syntax. (See [Shortcut Syntax](#shortcut-syntax))             |
-|              `invocable(argList...)`              | Normal invocation.                                                     |
-|                  `(expression)`                   | Expression evaluation.                                                 |
-|    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                               |
-|            `[element0, element1, ...]`            | Array creation.                                                        |
-|              `invocable { body... }`              | Callback invocation. (See [Callback Invocation](#callback-invocation)) |
-|              `{ key -> value, ... }`              | Dict creation. (See [Dict Creation](#dict-creation))                   |
-|                      `#word`                      | Single-word string creation. (e.g., `#i` equals `'i'`)                 |
-|                     `a ** b`                      | Exponent. ($a^b$)                                                      |
-| `a + b`, `a - b`, `a * b`, `a / b`, `a % b`, `-x` | Addition/Substraction/Product/Division/Mod/Opposite number.            |
-|        `a < b`,`a > b`, `a <= b`, `a >= b`        | Comparison. (Numbers only.)                                            |
-|                `a == b`, `a != b`                 | Comparison. (Any value.)                                               |
-|           `a << b`,`a >> b`, `a >>> b`            | Left shift/Right shift/Unsigned right shift. (Bit operation.)          |
-|         `a & b`, `a \| b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                                       |
-|            `a && b`, `a \|\| b`, `!x`             | And/Or/Not. (Boolean operation.)                                       |
-|                     `a ?? b`                      | Evaluates to `a` if `a != null`; otherwise, evaluates to `b`.          |
-|                      `a = b`                      | Simple assignment.                                                     |
-|                     `a += b`                      | Performs `a = a + b`.                                                  |
-|                     `a -= b`                      | Performs `a = a - b`.                                                  |
-|                     `a *= b`                      | Performs `a = a * b`.                                                  |
-|                     `a /= b`                      | Performs `a = a / b`.                                                  |
-|                     `a %= b`                      | Performs `a = a % b`.                                                  |
-|                     `a **= b`                     | Performs `a = a ** b`.                                                 |
-|                     `a &= b`                      | Performs `a = a & b`.                                                  |
-|                     `a \|= b`                     | Performs `a = a \| b`.                                                 |
-|                     `a ^= b`                      | Performs `a = a ^ b`.                                                  |
-|                     `a <<= b`                     | Performs `a = a << b`.                                                 |
-|                     `a >>= b`                     | Performs `a = a >> b`.                                                 |
-|                    `a >>>= b`                     | Performs `a = a >>> b`.                                                |
-|                     `a &&= b`                     | Performs `a = a && b`.                                                 |
-|                    `a \|\|= b`                    | Performs `a = a \|\| b`.                                               |
-|                     `a ??= b`                     | Performs `a = a ?? b`.                                                 |
+|                      Pattern                      | Description                                                                          |
+|:-------------------------------------------------:|:-------------------------------------------------------------------------------------|
+|            `@(argList...) { body... }`            | Create an inline function.                                                           |
+|         `(argList...) => ( expression )`          | Create an inline expression.                                                         |
+|                    `dict.key`                     | Property access.                                                                     |
+|                    `value:key`                    | Shortcut syntax. (See [Shortcut Syntax](#shortcut-syntax))                           |
+|              `invocable(argList...)`              | Normal invocation.                                                                   |
+|                  `(expression)`                   | Expression evaluation.                                                               |
+|    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                                             |
+|            `[element0, element1, ...]`            | Array creation.                                                                      |
+|              `invocable { body... }`              | Callback invocation. (See [Callback Invocation](#callback-invocation))               |
+|              `{ key -> value, ... }`              | Dict creation. (See [Dict Creation](#dict-creation))                                 |
+|                      `#word`                      | Single-word string creation. (e.g., `#i` equals `'i'`)                               |
+|                     `a ** b`                      | Exponent. ($a^b$)                                                                    |
+| `a + b`, `a - b`, `a * b`, `a / b`, `a % b`, `-x` | Addition/Substraction/Product/Division/Mod/Opposite number.                          |
+|        `a < b`,`a > b`, `a <= b`, `a >= b`        | Comparison. (Numbers only.)                                                          |
+|                `a == b`, `a != b`                 | Comparison. (Any value; invokes [magic methods](Basics#magic-methods) if available.) |
+|               `a === b`, `a !== b`                | Comparison. (Any value; never invokes magic methods.)                                |
+|           `a << b`,`a >> b`, `a >>> b`            | Left shift/Right shift/Unsigned right shift. (Bit operation.)                        |
+|         `a & b`, `a \| b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                                                     |
+|            `a && b`, `a \|\| b`, `!x`             | And/Or/Not. (Boolean operation.)                                                     |
+|                     `a ?? b`                      | Evaluates to `a` if `a != null`; otherwise, evaluates to `b`.                        |
+|                      `a = b`                      | Simple assignment.                                                                   |
+|                     `a += b`                      | Performs `a = a + b`.                                                                |
+|                     `a -= b`                      | Performs `a = a - b`.                                                                |
+|                     `a *= b`                      | Performs `a = a * b`.                                                                |
+|                     `a /= b`                      | Performs `a = a / b`.                                                                |
+|                     `a %= b`                      | Performs `a = a % b`.                                                                |
+|                     `a **= b`                     | Performs `a = a ** b`.                                                               |
+|                     `a &= b`                      | Performs `a = a & b`.                                                                |
+|                     `a \|= b`                     | Performs `a = a \| b`.                                                               |
+|                     `a ^= b`                      | Performs `a = a ^ b`.                                                                |
+|                     `a <<= b`                     | Performs `a = a << b`.                                                               |
+|                     `a >>= b`                     | Performs `a = a >> b`.                                                               |
+|                    `a >>>= b`                     | Performs `a = a >>> b`.                                                              |
+|                     `a &&= b`                     | Performs `a = a && b`.                                                               |
+|                    `a \|\|= b`                    | Performs `a = a \|\| b`.                                                             |
+|                     `a ??= b`                     | Performs `a = a ?? b`.                                                               |
 
 ### Dict Creation
 

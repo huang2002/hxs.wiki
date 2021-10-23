@@ -102,9 +102,9 @@ export declare namespace Utils {
 
 }
 
-export const isInvocable: (target: ContextValue) => boolean;
+export declare const isInvocable: (target: ContextValue) => boolean;
 
-export const invoke: (target: ContextValue, rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext, thisArg: ContextValue) => ContextValue;
+export declare const invoke: (target: ContextValue, rawArgs: readonly SyntaxNode[], referrer: SyntaxNode, context: ScriptContext, thisArg: ContextValue) => ContextValue;
 
 export interface ArgDefinition {
     name: string;
@@ -150,7 +150,7 @@ export interface OperatorDefinition {
     handler: SyntaxHandler;
 }
 
-export const getOperatorSymbol: (node: OperatorNode) => string;
+export declare const getOperatorSymbol: (node: OperatorNode) => string;
 
 /**
  * List of operator definitions.
@@ -167,15 +167,21 @@ export declare const operatorHandlers: ReadonlyMap<string, SyntaxHandler>;
  */
 export declare const operatorPriorities: ReadonlyMap<string, number>;
 
-export declare const createBinaryOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+export declare const evalBinaryOperation: <T extends ContextValue, U extends ContextValue>(a: ContextValue, b: ContextValue, magicName: string | null, typeA: string | null, typeB: string | null, defaultHandler: (a: T, b: U) => ContextValue, buffer: SyntaxNode[], index: number, context: ScriptContext) => ContextValue;
 
-export declare const createAdditionalAssignmentOperator: <T extends ContextValue, U extends ContextValue>(typeA: string, typeB: string, handler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+export declare const evalUnaryOperation: <T extends ContextValue>(value: ContextValue, magicName: string | null, type: string | null, defaultHandler: (value: T) => ContextValue, buffer: SyntaxNode[], index: number, context: ScriptContext) => ContextValue;
 
-export const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
+export declare const createBinaryOperator: <T extends ContextValue, U extends ContextValue>(magicName: string | null, typeA: string | null, typeB: string | null, defaultHandler: (a: T, b: U) => ContextValue) => SyntaxHandler;
 
-export const getConstructorOf: (dict: Dict) => string | number | boolean | Dict | FunctionHandler<ContextValue> | ContextValue[] | null;
+export declare const createUnaryOperator: <T extends ContextValue>(magicName: string | null, type: string | null, defaultHandler: (value: T) => ContextValue) => SyntaxHandler;
 
-export const isInstanceOf: (constructor: ContextValue, dict: Dict) => boolean;
+export declare const createAdditionalAssignmentOperator: <T extends ContextValue, U extends ContextValue>(magicName: string | null, typeA: string | null, typeB: string | null, defaultHandler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+
+export declare const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
+
+export declare const getConstructorOf: (dict: Dict) => ContextValue;
+
+export declare const isInstanceOf: (constructor: ContextValue, dict: Dict) => boolean;
 
 export declare const builtins: Dict;
 

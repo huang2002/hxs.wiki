@@ -212,12 +212,79 @@ print(Dict.get(myDict, #baz));
 
 See [Dict](Dict) for more APIs.
 
-## Invocable Dict
+## Magic Methods
 
-In `hxs`, a dict can also be invocable
-if it has a property called `__invoke`.
-(The property `__invoke` must be a function.
-If it is not, an error will be raised on invocation.)
+Many operators are typically used on operands of certain types.
+However, dicts can also participate in most operations
+by defining correspoding magic methods.
+For example,
+
+```txt
+x = {
+    #value -> 1,
+    #__plus -> (value) => (x.value + value),
+    #__opposite -> () => (-x.value),
+};
+
+print(x + 1); "2";
+print(-x); "-1";
+```
+
+For unary operators,
+no arguments are provided for the magic method.
+But for binary operators,
+the magic method will receive two arguments:
+the first argument is the other operand;
+the second argument is a boolean
+representing whether this dict is the right operand.
+
+```txt
+x = {
+    #value -> 1,
+    #__minus -> @(y, right) {
+        if (right) {
+            return(y - x.value);
+        } (true) {
+            return(x.value - y);
+        };
+    },
+};
+```
+
+A full list of magic methods (for operators)
+and corresponding operations is available here:
+
+|      magic method      | operation  |
+|:----------------------:|:----------:|
+|        `__plus`        |  `a + b`   |
+|       `__minus`        |  `a - b`   |
+|      `__multiply`      |  `a * b`   |
+|       `__divide`       |  `a / b`   |
+|        `__mod`         |  `a % b`   |
+|        `__pow`         |  `a ** b`  |
+|      `__opposite`      |    `-x`    |
+|       `__bitAnd`       |  `a & b`   |
+|       `__bitOr`        |  `a \| b`  |
+|       `__bitXor`       |  `a ^ b`   |
+|       `__bitNot`       |    `~x`    |
+|     `__leftShift`      |  `a << b`  |
+|     `__rightShift`     |  `a >> b`  |
+| `__unsignedRightShift` | `a >>> b`  |
+|        `__and`         |  `a && b`  |
+|         `__or`         | `a \|\| b` |
+|        `__not`         |    `!x`    |
+|       `__nullOr`       |  `a ?? b`  |
+|         `__gt`         |  `a > b`   |
+|        `__gte`         |  `a >= b`  |
+|         `__lt`         |  `a < b`   |
+|        `__lte`         |  `a <= b`  |
+|       `__equal`        |  `a == b`  |
+|      `__notEqual`      |  `a != b`  |
+
+### Invocable Dicts
+
+There is anthoer magic method called `__invoke`,
+which makes a dict invocable.
 
 For example,
 
