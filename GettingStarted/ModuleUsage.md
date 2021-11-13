@@ -54,7 +54,7 @@ exports = getExports();
 set(exports, #target, 'world');
 
 export({
-    #speak -> @() {
+    @speak() {
         print('hello, ', exports.target, '!');
     },
 });

@@ -13,7 +13,8 @@ and expressions should be separated by semicolons.
 
 |                      Pattern                      | Description                                                                          |
 |:-------------------------------------------------:|:-------------------------------------------------------------------------------------|
-|            `@(argList...) { body... }`            | Create an inline function.                                                           |
+|            `@(argList...) { body... }`            | Create an anonymous function.                                                        |
+|        `@funcName(argList...) { body... }`        | Create a named function. (equal to `funcName = @(argList...) { body... }`)           |
 |         `(argList...) => ( expression )`          | Create an inline expression.                                                         |
 |                    `dict.key`                     | Property access.                                                                     |
 |                    `value:key`                    | Shortcut syntax. (See [Shortcut Syntax](#shortcut-syntax))                           |
@@ -59,8 +60,9 @@ and put your dict entries inside them,
 where entries can be
 
 - Key-value pairs: `#foo -> 'bar'`;
-- Name-only shortcuts: `#baz` (equal to `#baz -> baz`);
-- Expansion of another dict: `...dict` (See [Expansion Syntax](#expansion-syntax)).
+- Name-only shortcuts: `#baz`(equal to `#baz -> baz`);
+- Function shortcuts: `@func(...) { ... }`(equal to `#func -> @(...) { ... }`);
+- Expansion of another dict: `...dict`(See [Expansion Syntax](#expansion-syntax)).
 
 ### Callback Invocation
 
@@ -160,7 +162,7 @@ to expand an array or dict in current place:
 ## Example Code
 
 ```txt
-greet = @(greeting, name = 'world') {
+@greet(greeting, name = 'world') {
     print(greeting, ' ', name);
 };
 

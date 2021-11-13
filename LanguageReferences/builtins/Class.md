@@ -14,11 +14,11 @@ For example,
 
 ```txt
 Animal = Class({
-    #__init -> @(type) {
+    @__init(type) {
         this:set(#type, type);
     },
     #age -> 0,
-    #growUp -> @() {
+    @growUp() {
         this:set(#age, this.age + 1);
     },
 });
@@ -46,10 +46,10 @@ This method helps you create a new class extending an existing one.
 
 ```txt
 Human = Class.extend(Animal, ['human'])({
-    #__init -> @(name) {
+    @__init(name) {
         this:set(#name, name);
     },
-    #speak -> @() {
+    @speak() {
         print('I am ', this.name, '.');
         print('I am ', this.age, ' year(s) old!');
     },

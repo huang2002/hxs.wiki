@@ -134,14 +134,18 @@ export declare type FunctionCallback = (args: ContextValue[], referrer: SyntaxNo
 export declare const createFunctionHandler: (minArgCount: number, maxArgCount: number, callback: FunctionCallback) => FunctionHandler;
 
 /**
- * Create a function from source code.
+ * Create an expression from source code.
  */
-export declare const createInlineFunction: SyntaxHandler;
+export declare const createInlineExpression: (buffer: readonly SyntaxNode[], index: number, context: ScriptContext) => FunctionHandler;
+
+export declare const inlineExpressionHandler: SyntaxHandler;
 
 /**
  * Create an expression from source code.
  */
-export declare const createInlineExpression: SyntaxHandler;
+export declare const createInlineExpression: (buffer: readonly SyntaxNode[], index: number, context: ScriptContext) => FunctionHandler;
+
+export declare const inlineExpressionHandler: SyntaxHandler;
 
 export interface OperatorDefinition {
     symbol: string;

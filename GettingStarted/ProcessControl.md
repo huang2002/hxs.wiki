@@ -97,7 +97,7 @@ Errors occur when something goes wrong.
 You can also raise errors on demand using `raise`:
 
 ```txt
-greet = @(name) {
+@greet(name) {
     if (typeOf(name) != 'string') {
         raise('expect a string as name!');
     };

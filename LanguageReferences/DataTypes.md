@@ -63,7 +63,7 @@ For instance, `#hxs` is equal to `'hxs'`. This makes it convenient to create
 short strings that are usually used as variable names:
 
 ```txt
-foo = @(count) {
+@foo(count) {
     str = '';
     for (#i, 0, count) {
         s = String(s, i);
@@ -89,10 +89,10 @@ means nothing. For instance, when a function doesn't explicitly return anything
 ## Function
 
 Functions do specific processes and can optionally return something.
-In `hxs`, there are inline functions:
+For example,
 
 ```txt
-sum = @(a, b) {
+@sum(a, b) {
     return(a + b);
 };
 a = 1;
@@ -100,6 +100,8 @@ b = 2;
 c = sum(a + b);
 print(a, '+', b, '=', c);
 ```
+
+See [Basics#Functions](Basics#functions) for more information.
 
 ## Array
 
@@ -110,6 +112,8 @@ In `hxs`, arrays can be defined literally using a pair of braces:
 myArray = [0, '1', [`arrays can contain anything, even arrays!`]];
 ```
 
+See [Basics#Arrays](Basics#arrays) for more information.
+
 ## Dict
 
 Dictionaries map keys(strings) to values(anything).
@@ -119,6 +123,8 @@ in form of `key -> value` pairs (separated by commas):
 ```txt
 { #a -> 0, #foo -> 'bar' }
 ```
+
+See [Basics#Dicts](Basics#dicts) for more information.
 
 ## Type Convertion
 

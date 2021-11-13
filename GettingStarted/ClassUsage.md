@@ -19,27 +19,27 @@ Here is an example:
 _id = -1;
 
 Animal = Class({
-    #__init -> @(type = 'animal') {
+    @__init(type = 'animal') {
         this:set(#id, _id += 1);
         this:set(#type, type);
         forward([#_id]);
     },
-    #eat -> @(food) {
+    @eat(food) {
         print(this.type, '#', this.id, ' is eating ', food, '.');
     },
-    #sleep -> @() {
+    @sleep() {
         print(this.type, '#', this.id, ' is sleeping.');
     },
 });
 
 Human = Class.extend(Animal, ['human'])({
-    #__init -> @(name) {
+    @__init(name) {
         this:set(#name, name);
     },
-    #sleep -> @() { "override `animal.sleep`";
+    @sleep() { "override `animal.sleep`";
         print('zzzzz.');
     },
-    #speak -> @() {
+    @speak() {
         print('This is ', this.name, '.');
     },
 });

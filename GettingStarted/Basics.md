@@ -53,6 +53,14 @@ greet = @(prefix, name = 'world') {
 };
 ```
 
+or simpler syntax `@funcName(...) { ... }`:
+
+```txt
+@greet(prefix, name = 'world') {
+    print(prefix, ', ', name, '!');
+};
+```
+
 Here, arguments are defined in the paretheses as a list of words.
 You can also use `argName = defaultValue` to set defaults.
 
@@ -60,7 +68,7 @@ What's more, you can use syntax `restArgs...` to create a rest argument
 which creates an array containing all the arguments that follows:
 
 ```txt
-sum = @(x, rest...) {
+@sum(x, rest...) {
     s = x;
     if (sizeOf(rest) > 0) {
         s += invoke(sum, rest);
@@ -106,7 +114,7 @@ For example,
 
 ```txt
 x = 0;
-foo = @() {
+@foo() {
     x = 1;
     str = 'hi';
 };
@@ -124,7 +132,7 @@ you can use `forward` function to forward these variables to the outside:
 
 ```txt
 x = 0;
-foo = @() {
+@foo() {
     x = 1;
     str = 'hi';
     forward([#x, #str]);
@@ -241,7 +249,7 @@ representing whether this dict is the right operand.
 ```txt
 x = {
     #value -> 1,
-    #__minus -> @(y, right) {
+    @__minus(y, right) {
         if (right) {
             return(y - x.value);
         } (true) {
@@ -290,7 +298,7 @@ For example,
 
 ```txt
 foo = {
-    #__invoke -> @(msg) {
+    @__invoke(msg) {
         print('foo.__invoke is invoked: ', msg);
     },
 };
