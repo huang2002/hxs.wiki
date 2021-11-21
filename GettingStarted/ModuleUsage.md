@@ -1,6 +1,6 @@
 # Module Usage
 
-`hxs` provides a module system similar to *Node.js*,
+*hxs* provides a module system similar to *Node.js*,
 which enables you to split your code into separate files(modules).
 
 Each file is considered a module
@@ -49,9 +49,9 @@ Given `foo.hxs`:
 ```txt
 exports = getExports();
 
-"Store target in the exports dict
+"Store `target` in the exports dict
  so that external modules can modify it.";
-set(exports, #target, 'world');
+exports.target = 'world';
 
 export({
     @speak() {
@@ -64,7 +64,7 @@ And `bar.hxs`: (in the same dictionary)
 
 ```txt
 foo = import('./foo.hxs');
-set(foo, #target, 'hxs');
+foo.target = 'hxs';
 foo.speak();
 ```
 

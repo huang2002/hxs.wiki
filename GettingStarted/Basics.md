@@ -11,7 +11,7 @@ See [DataTypes](DataTypes).
 ## Variables
 
 Variables are used to store specific values.
-In `hxs`, variables are defined using syntax pattern `a = b`:
+In *hxs*, variables are defined using syntax pattern `a = b`:
 
 ```txt
 myName = 'hxs';
@@ -71,11 +71,11 @@ which creates an array containing all the arguments that follows:
 @sum(x, rest...) {
     s = x;
     if (sizeOf(rest) > 0) {
-        s += invoke(sum, rest);
+        s += sum(...rest);
     };
     return(s);
 };
-sum(1, 2, 3, 4, 5);
+sum(1, 2, 3, 4, 5)
 ```
 
 Functions can be invoked in two ways:
@@ -208,14 +208,13 @@ anotherDict = Dict([
 ]);
 ```
 
-After a dict is created, use `Dict.set` to set its properties
-and use key access syntax or `Dict.get` to get them:
+After a dict is created,
+use property access syntax to modify it:
 
 ```txt
-Dict.set(myDict, #baz, ['a', 'b', 'c']);
+myDict.baz = ['a', 'b', 'c'];
 print(myDict.a);
 print(myDict[#b]);
-print(Dict.get(myDict, #baz));
 ```
 
 See [Dict](Dict) for more APIs.
@@ -291,7 +290,7 @@ and corresponding operations is available here:
 
 ### Invocable Dicts
 
-There is anthoer magic method called `__invoke`,
+`__invoke` is a special method
 which makes a dict invocable.
 
 For example,
@@ -304,4 +303,82 @@ foo = {
 };
 
 foo('hello!'); "foo.__invoke is invoked: hello!";
+```
+
+### Property Handlers
+
+These magic methods can be used
+to handle the interaction with dict properties:
+
+|    Magic Method     | Description                                            |
+|:-------------------:|:-------------------------------------------------------|
+|    `__get(key)`     | Handles any property access.                           |
+| `__set(key, value)` | Handles any property assignment.                       |
+|    `__has(key)`     | Handles property checks. (e.g., in `Dict.unpack`.)     |
+|     `__keys()`      | Handles property key access. (e.g., in `Dict.unpack`.) |
+|   `__remove(key)`   | Handles property removal. (e.g., in `Dict.remove`.)    |
+
+With these magic methods,
+you can create a Map class:
+
+```txt
+Map = Class({
+    @__init() {
+        this:set(#keys, []);
+        this:set(#values, []);
+    },
+    #__keys -> () => (this.keys),
+    @__has(key) {
+        return(this.keys:includes(key));
+    },
+    @__remove(key) {
+        index = this.keys:indexOf(key);
+        if (index !== -1) {
+            this.keys:remove(index);
+            this.values:remove(index);
+        };
+    },
+    @__get(key) {
+        if (key === #keys || key === #values) {
+            return(this:get(key)); "skip internal property access";
+        };
+        index = this.keys:indexOf(key);
+        if (index === -1) {
+            return(null);
+        } (true) {
+            return(this.values[index]);
+        };
+    },
+    @__set(key, value) {
+        index = this.keys:indexOf(key);
+        if (index === -1) {
+            this.keys:push(key);
+            this.values:push(value);
+        } (true) {
+            this.values[index] = value;
+        };
+    },
+});
+```
+
+And use it like this:
+
+```txt
+map = Map();
+map.a = 'foo';
+map[#b] = 'bar';
+map[map] = map; "Map anything!";
+
+print(map[#a]);
+print(map.b);
+print(map[map]);
+
+remove(map, map);      "Remove non-string keys,";
+dict = {}:assign(map); "and assign the map to a dict!";
+print(dict.a);
+print(dict.b);
+
+map:unpack([#a, #b]);  "Or even unpack it!";
+print(a);
+print(b);
 ```

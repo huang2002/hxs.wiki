@@ -25,12 +25,6 @@ Returns a copy of the given array.
 
 Returns the size of the given array.
 
-## set
-
-> Array.set(array, index, value)
-
-Sets the element at specific index in the array to the given value.
-
 ## push
 
 > Array.push(array, data...)

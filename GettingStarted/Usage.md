@@ -2,7 +2,7 @@
 
 ## Command Line Interface
 
-`hxs` is provided as an [NPM](https://www.npmjs.com) package, so you can install it
+*hxs* is provided as an [NPM](https://www.npmjs.com) package, so you can install it
 via NPM and use it directly in your command line:
 
 ```bash
@@ -10,7 +10,7 @@ $ npm i -g hxs
 ...
 
 $ hxs --help
-A simple programming language.
+A simple programming language written in JavaScript.
 
 Usage:
   hxs <action> [options]
@@ -32,5 +32,5 @@ An online REPL is available [here](https://hxs-repl.vercel.app).
 
 ## APIs
 
-You can also use `hxs` as a lib in your own programs.
+You can also use *hxs* as a lib in your own programs.
 See [APIs](APIs) for more information.

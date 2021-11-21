@@ -98,8 +98,6 @@ export declare namespace Utils {
 
     const toDisplay: (value: ContextValue, previewSize?: number | undefined, previewIndent?: string | undefined) => string;
 
-    const diffDict: (target: Dict, reference: Dict) => Dict;
-
 }
 
 export declare const isInvocable: (target: ContextValue) => boolean;
@@ -180,6 +178,16 @@ export declare const createBinaryOperator: <T extends ContextValue, U extends Co
 export declare const createUnaryOperator: <T extends ContextValue>(magicName: string | null, type: string | null, defaultHandler: (value: T) => ContextValue) => SyntaxHandler;
 
 export declare const createAdditionalAssignmentOperator: <T extends ContextValue, U extends ContextValue>(magicName: string | null, typeA: string | null, typeB: string | null, defaultHandler: (a: T, b: U) => ContextValue) => SyntaxHandler;
+
+export declare const getKeysOf: (dict: Dict, referrer: SyntaxNode, context: ScriptContext) => ContextValue[];
+
+export declare const hasProperty: (dict: Dict, key: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => ContextValue;
+
+export declare const removeProperty: (target: ContextValue, key: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => void;
+
+export declare const getProperty: (target: ContextValue, key: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => ContextValue;
+
+export declare const setProperty: (target: ContextValue, key: ContextValue, value: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => void;
 
 export declare const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
 

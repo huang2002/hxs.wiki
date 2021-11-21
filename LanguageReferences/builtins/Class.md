@@ -15,11 +15,11 @@ For example,
 ```txt
 Animal = Class({
     @__init(type) {
-        this:set(#type, type);
+        this.type = type;
     },
     #age -> 0,
     @growUp() {
-        this:set(#age, this.age + 1);
+        this.age += 1;
     },
 });
 
@@ -27,7 +27,7 @@ cat = Animal('cat');
 dog = Animal('dog');
 
 cat.growUp();
-dog:set(#age, 2);
+dog.age = 2;
 ```
 
 ### constructor
@@ -47,7 +47,7 @@ This method helps you create a new class extending an existing one.
 ```txt
 Human = Class.extend(Animal, ['human'])({
     @__init(name) {
-        this:set(#name, name);
+        this.name = name;
     },
     @speak() {
         print('I am ', this.name, '.');

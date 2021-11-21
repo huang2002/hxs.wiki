@@ -1,6 +1,6 @@
 # Class Usage
 
-In `hxs`, you can use built-in dict [`Class`](Class)
+In *hxs*, you can use built-in dict [`Class`](Class)
 to create a factory for a class of objects(dicts in deed)
 by providing a dict as class description,
 where the common properties are defined.
@@ -20,8 +20,8 @@ _id = -1;
 
 Animal = Class({
     @__init(type = 'animal') {
-        this:set(#id, _id += 1);
-        this:set(#type, type);
+        this.id = (_id += 1);
+        this.type = type;
         forward([#_id]);
     },
     @eat(food) {
@@ -34,7 +34,7 @@ Animal = Class({
 
 Human = Class.extend(Animal, ['human'])({
     @__init(name) {
-        this:set(#name, name);
+        this.name = name;
     },
     @sleep() { "override `animal.sleep`";
         print('zzzzz.');

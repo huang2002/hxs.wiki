@@ -26,7 +26,7 @@ Inject help information into specific target.
 ### Placeholder
 
 There's one more built-in variable: `_`,
-which is a magic variable in `hxs`.
+which is a magic variable in *hxs*.
 Whenever a sentence(an expression separated by semicolons) is evaluated,
 the result will be stored in `_`.
 (`_` is initially `null`.)
@@ -100,17 +100,19 @@ Returns `true` if `a` is the same as `b`;
 (That is, `(a == b) || (isNaN(a) && isNaN(b))`.)
 returns `false` otherwise.
 
-### set
+### keys
 
-> set(arrayOrDict, indexOrKey, value)
+> keys(dict)
 
-A utility function that combines `Array.set` and `Dict.set`.
+Returns the keys of the given dict.
+(Invokes `dict.__keys` if available.)
 
 ### remove
 
 > remove(arrayOrDict, indexOrKey)
 
-A utility function that combines `Array.remove` and `Dict.remove`.
+A utility function that removes specific index or key.
+(Invokes `arrayOrDict.__remove` if available.)
 
 ### sizeOf
 
@@ -231,7 +233,6 @@ These are builtin shortcuts:
 |     `forEach`      |     `Array.forEach`      |
 |       `map`        |       `Array.map`        |
 |      `filter`      |      `Array.filter`      |
-|       `keys`       |       `Dict.keys`        |
 |      `assign`      |      `Dict.assign`       |
 |   `isInvocable`    |  `Function.isInvocable`  |
 |      `invoke`      |    `Function.invoke`     |

@@ -1,4 +1,4 @@
-# Documentation of `hxs`
+# Documentation of *hxs*
 
 ## Getting Started
 

@@ -2,11 +2,11 @@
 
 ## Introduction
 
-`hxs` uses [`3h-ast`](https://github.com/huang2002/3h-ast)
+*hxs* uses [`3h-ast`](https://github.com/huang2002/3h-ast)
 to tokenize code and generate AST nodes, and interprets them
 according to the syntax rules defined in the next section.
 
-Generally speaking, `hxs` regards everything as expressions
+Generally speaking, *hxs* regards everything as expressions
 and expressions should be separated by semicolons.
 
 ## Rules
@@ -16,11 +16,11 @@ and expressions should be separated by semicolons.
 |            `@(argList...) { body... }`            | Create an anonymous function.                                                        |
 |        `@funcName(argList...) { body... }`        | Create a named function. (equal to `funcName = @(argList...) { body... }`)           |
 |         `(argList...) => ( expression )`          | Create an inline expression.                                                         |
-|                    `dict.key`                     | Property access.                                                                     |
+|                    `dict.key`                     | Property access. (Invokes `dict.__get` if available.)                                |
 |                    `value:key`                    | Shortcut syntax. (See [Shortcut Syntax](#shortcut-syntax))                           |
 |              `invocable(argList...)`              | Normal invocation.                                                                   |
 |                  `(expression)`                   | Expression evaluation.                                                               |
-|    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access.                                                             |
+|    `dict[key]`,`array[index]`,`string[index]`     | Property/Element access. (Invokes `dict.__get` if available.)                        |
 |            `[element0, element1, ...]`            | Array creation.                                                                      |
 |              `invocable { body... }`              | Callback invocation. (See [Callback Invocation](#callback-invocation))               |
 |              `{ key -> value, ... }`              | Dict creation. (See [Dict Creation](#dict-creation))                                 |
@@ -34,7 +34,7 @@ and expressions should be separated by semicolons.
 |         `a & b`, `a \| b`, `a ^ b`, `~x`          | And/Or/Xor/Not. (Bit operation.)                                                     |
 |            `a && b`, `a \|\| b`, `!x`             | And/Or/Not. (Boolean operation.)                                                     |
 |                     `a ?? b`                      | Evaluates to `a` if `a != null`; otherwise, evaluates to `b`.                        |
-|                      `a = b`                      | Simple assignment.                                                                   |
+|                      `a = b`                      | Simple assignment. (See [Assignment](#assignment))                                   |
 |                     `a += b`                      | Performs `a = a + b`.                                                                |
 |                     `a -= b`                      | Performs `a = a - b`.                                                                |
 |                     `a *= b`                      | Performs `a = a * b`.                                                                |
@@ -50,6 +50,20 @@ and expressions should be separated by semicolons.
 |                     `a &&= b`                     | Performs `a = a && b`.                                                               |
 |                    `a \|\|= b`                    | Performs `a = a \|\| b`.                                                             |
 |                     `a ??= b`                     | Performs `a = a ?? b`.                                                               |
+
+### Assignment
+
+> foo = bar
+
+Additional to simple variable assignment,
+property assignment is also available in *hxs*.
+To set the property of a dict,
+use `dict[key] = value` or `dict.foo = bar`,
+which invokes `dict.__set` if available,
+or set the property directly otherwise.
+
+If you want to set properties without invoking `dict.__set`,
+use [`Dict.set`](Dict#set).
 
 ### Dict Creation
 
@@ -76,7 +90,7 @@ The callback is similar to an anonymous function,
 but there are no separate variable scopes
 and pre-defined variables/functions like `arguments` and `return`.
 
-This helps implement many functionalities in `hxs`, such as process control:
+This helps implement many functionalities in *hxs*, such as process control:
 
 ```txt
 if (condition) {

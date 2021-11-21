@@ -2,7 +2,7 @@
 
 ## Number
 
-These are all valid numbers in `hxs`:
+These are all valid numbers in *hxs*:
 
 - `666`
 - `3.14`
@@ -10,7 +10,7 @@ These are all valid numbers in `hxs`:
 
 ### Number Base
 
-`hxs` accepts numbers with these base suffices:
+*hxs* accepts numbers with these base suffices:
 
 | Suffix | Meaning     |
 |:------:|:------------|
@@ -40,7 +40,7 @@ Note that `NaN` isn't equal to any number, even itself.
 ## String
 
 Strings are used to contain a series of characters.
-In `hxs`, strings can be defined using single quotes('),
+In *hxs*, strings can be defined using single quotes('),
 double quotes(") or backquotes(or graves, `),
 and all strings can cross multilines. For example,
 
@@ -57,7 +57,7 @@ string.
 Also, all strings can contain escape characters
 like `'\n'`(newline character) and `"\t"'`(tab character).
 
-What's special about `hxs` is that there is a third way to define a string:
+What's special about *hxs* is that there is a third way to define a string:
 use a hash sign(`#`) followed by a word to create a string containing that word.
 For instance, `#hxs` is equal to `'hxs'`. This makes it convenient to create
 short strings that are usually used as variable names:
@@ -78,7 +78,7 @@ delete(#foo);
 
 Booleans are commonly used in logical processing.
 There are only two types of booleans: `true` and `false`.
-Both of them are defined as built-in variables in `hxs`.
+Both of them are defined as built-in variables in *hxs*.
 
 ## Null
 
@@ -106,7 +106,7 @@ See [Basics#Functions](Basics#functions) for more information.
 ## Array
 
 Arrays are used as containers of value sequences.
-In `hxs`, arrays can be defined literally using a pair of braces:
+In *hxs*, arrays can be defined literally using a pair of braces:
 
 ```txt
 myArray = [0, '1', [`arrays can contain anything, even arrays!`]];
@@ -128,5 +128,5 @@ See [Basics#Dicts](Basics#dicts) for more information.
 
 ## Type Convertion
 
-`hxs` provides some built-in functions like `number`, `string` and `boolean`
+*hxs* provides some built-in functions like `number`, `string` and `boolean`
 for basic type conversion. See [Builtins](Builtins) for more information.

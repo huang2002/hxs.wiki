@@ -4,7 +4,7 @@
 
 > if (condition0) { ... } (condition1) { ... } ...;
 
-In `hxs`, you can use built-in function `if` to perform conditional judgment
+In *hxs*, you can use built-in function `if` to perform conditional judgment
 so that you can do some operations on certain conditions:
 
 ```txt
@@ -33,12 +33,12 @@ if (condition0) {
 
 > for (iteratorName, begin, end, step?) { ... };
 
-In `hxs`, you can use built-in function `for` to perform basic iteration
+In *hxs*, you can use built-in function `for` to perform basic iteration
 so that you can easily repeat some operations several times:
 
 ```txt
 for (#index, 0, 10, 2) {
-    print(index, ' '); `Prints "0 2 4 6 8"`;
+    print(index, ' '); `Prints "0 2 4 6 8 "`;
 };
 ```
 
@@ -60,12 +60,12 @@ Notes:
 
 > while (condition) { ... };
 
-In `hxs`, you can use built-in function `while` to perform conditional loop
+In *hxs*, you can use built-in function `while` to perform conditional loop
 so that you can repeat some operations as long as the given condition is `true`:
 
 ```txt
 s = 1;
-while (s < 10>) {
+while (s < 10) {
     s *= 2;
 };
 print(s);
@@ -117,4 +117,6 @@ try {
 };
 ```
 
-Note that `try` catches all errors, including internal ones.
+Note that `raise` will terminate the execution of current context,
+and the error will bubble up until it is caught by `try`.
+If an error cannot be caught, the whole program will terminate.
