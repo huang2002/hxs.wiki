@@ -56,6 +56,13 @@ string.
 
 Also, all strings can contain escape characters
 like `'\n'`(newline character) and `"\t"'`(tab character).
+And you can put a backslash at the end of a line
+to omit the line wrap in the string:
+
+```txt
+"This string contains\
+ only one line!";
+```
 
 What's special about *hxs* is that there is a third way to define a string:
 use a hash sign(`#`) followed by a word to create a string containing that word.
