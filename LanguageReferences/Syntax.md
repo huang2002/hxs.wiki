@@ -16,7 +16,7 @@ and expressions should be separated by semicolons.
 |            `@(argList...) { body... }`            | Create an anonymous function.                                                        |
 |        `@funcName(argList...) { body... }`        | Create a named function. (equal to `funcName = @(argList...) { body... }`)           |
 |         `(argList...) => ( expression )`          | Create an inline expression.                                                         |
-|                    `dict.key`                     | Property access. (Invokes `dict.__get` if available.)                                |
+|                    `dict.key`                     | Property access. (Never invokes `dict.__get`.)                                       |
 |                    `value:key`                    | Shortcut syntax. (See [Shortcut Syntax](#shortcut-syntax))                           |
 |              `invocable(argList...)`              | Normal invocation.                                                                   |
 |                  `(expression)`                   | Expression evaluation.                                                               |
@@ -58,12 +58,8 @@ and expressions should be separated by semicolons.
 Additional to simple variable assignment,
 property assignment is also available in *hxs*.
 To set the property of a dict,
-use `dict[key] = value` or `dict.foo = bar`,
-which invokes `dict.__set` if available,
-or set the property directly otherwise.
-
-If you want to set properties without invoking `dict.__set`,
-use [`Dict.set`](Dict#set).
+use `dict[key] = value` or `dict.foo = bar`.
+The former one invokes `dict.__set` if available.
 
 ### Dict Creation
 

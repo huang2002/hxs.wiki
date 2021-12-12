@@ -42,6 +42,10 @@ export interface ScriptContext {
     resolvedModules: ResolvedModules;
     source: string;
     basePath: string;
+    /**
+     * [old, ..., new]
+     */
+    stack: string[];
 }
 
 export declare type SyntaxHandler = (buffer: SyntaxNode[], index: number, context: ScriptContext) => void;
@@ -185,9 +189,9 @@ export declare const hasProperty: (dict: Dict, key: ContextValue, keyReferrer: S
 
 export declare const removeProperty: (target: ContextValue, key: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => void;
 
-export declare const getProperty: (target: ContextValue, key: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => ContextValue;
+export declare const getProperty: (target: ContextValue, key: ContextValue, allowMagic: boolean, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => ContextValue;
 
-export declare const setProperty: (target: ContextValue, key: ContextValue, value: ContextValue, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => void;
+export declare const setProperty: (target: ContextValue, key: ContextValue, value: ContextValue, allowMagic: boolean, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => void;
 
 export declare const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
 

@@ -312,8 +312,8 @@ to handle the interaction with dict properties:
 
 |    Magic Method     | Description                                            |
 |:-------------------:|:-------------------------------------------------------|
-|    `__get(key)`     | Handles any property access.                           |
-| `__set(key, value)` | Handles any property assignment.                       |
+|    `__get(key)`     | Handles `dict[key]`.                                   |
+| `__set(key, value)` | Handles `dict[key] = value`.                           |
 |    `__has(key)`     | Handles property checks. (e.g., in `Dict.unpack`.)     |
 |     `__keys()`      | Handles property key access. (e.g., in `Dict.unpack`.) |
 |   `__remove(key)`   | Handles property removal. (e.g., in `Dict.remove`.)    |
@@ -324,8 +324,8 @@ you can create a Map class:
 ```txt
 Map = Class({
     @__init() {
-        this:set(#keys, []);
-        this:set(#values, []);
+        this.keys = [];
+        this.values = [];
     },
     #__keys -> () => (this.keys),
     @__has(key) {
@@ -339,9 +339,6 @@ Map = Class({
         };
     },
     @__get(key) {
-        if (key === #keys || key === #values) {
-            return(this:get(key)); "skip internal property access";
-        };
         index = this.keys:indexOf(key);
         if (index === -1) {
             return(null);
@@ -365,20 +362,16 @@ And use it like this:
 
 ```txt
 map = Map();
-map.a = 'foo';
-map[#b] = 'bar';
+map[#foo] = 'bar';
 map[map] = map; "Map anything!";
 
-print(map[#a]);
-print(map.b);
+print(map[#foo]);
 print(map[map]);
 
 remove(map, map);      "Remove non-string keys,";
 dict = {}:assign(map); "and assign the map to a dict!";
-print(dict.a);
-print(dict.b);
+print(dict.foo);
 
-map:unpack([#a, #b]);  "Or even unpack it!";
-print(a);
-print(b);
+map:unpack([#foo]);  "Or even unpack it!";
+print(foo);
 ```
