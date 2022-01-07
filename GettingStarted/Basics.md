@@ -177,7 +177,7 @@ print(Array.create(arraySize, initValue));
 ```
 
 Then, use index access operation to access values at specific index:
-(indices starts from 0; negative ones means counting from the last to the first)
+(indices start from 0 and negative ones mean counting from the last element)
 
 ```txt
 myArray = ['a', 'b', 'c'];
