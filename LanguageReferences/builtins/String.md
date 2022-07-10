@@ -9,59 +9,71 @@ Joins the given parts and returns a new string as result.
 
 ## sizeOf
 
-> String.sizeOf(string)
+> String.sizeOf(str)
 
 Returns the length of specific string.
 
 ## toLowerCase
 
-> String.toLowerCase(string)
+> String.toLowerCase(str)
 
 Converts all characters in the given string to lower case
 and returns a new string as result.
 
 ## toUpperCase
 
-> String.toUpperCase(string)
+> String.toUpperCase(str)
 
 Converts all characters in the given string to upper case
 and returns a new string as result.
 
 ## slice
 
-> String.slice(string, start = 0, end = String.sizeOf(string))
+> String.slice(str, start = 0, end = String.sizeOf(str))
 
 Returns a slice of the given string.
 You can optionally specify start index and end index.
 
 ## indexOf
 
-> String.indexOf(string, substring)
+> String.indexOf(str, substring)
 
 Returns the index where the given substring occurs in the given string
 for the first time. Returns `-1` if the substring never occurs.
 
 ## lastIndexOf
 
-> String.lastIndexOf(string, substring)
+> String.lastIndexOf(str, substring)
 
 Returns the index where the given substring occurs in the given string
 for the last time. Returns `-1` if the substring never occurs.
 
 ## includes
 
-> String.includes(string, substring)
+> String.includes(str, substring)
 
 Returns a boolean telling whether the given string includes specific substring.
 
 ## repeat
 
-> String.repeat(string, count)
+> String.repeat(str, count)
 
 Returns a string repeating the given one.
 
 ## codePointAt
 
-> String.codePointAt(string, index)
+> String.codePointAt(str, index)
 
 Returns the code point at specific index of the string.
+
+## startsWith
+
+> String.startsWith(str, substring)
+
+Returns a boolean telling whether the given string starts with specific substring.
+
+## endsWith
+
+> String.endsWith(str, substring)
+
+Returns a boolean telling whether the given string ends with specific substring.

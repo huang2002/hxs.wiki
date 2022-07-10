@@ -63,6 +63,7 @@ These built-in dicts are namespaces with separate documentations:
 |  `Number`  |   [Number](Number)   |
 |   `Math`   |     [Math](Math)     |
 |   `JSON`   |     [JSON](JSON)     |
+| `Promise`  |  [Promise](Promise)  |
 
 ## Built-in Functions
 

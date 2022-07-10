@@ -8,6 +8,7 @@ import { ASTNode, ASTNodeTemplate } from '3h-ast';
 export declare const HELP_SYMBOL: unique symbol;
 export declare const CONSTRUCTOR_SYMBOL: unique symbol;
 export declare const BASE_SYMBOL: unique symbol;
+export declare const PROMISE_SYMBOL: unique symbol;
 
 export declare type ContextValue =
     | null
@@ -23,6 +24,7 @@ export interface Dict {
     [HELP_SYMBOL]?: string;
     [CONSTRUCTOR_SYMBOL]?: ContextValue;
     [BASE_SYMBOL]?: ContextValue;
+    [PROMISE_SYMBOL]?: Promise<ContextValue>;
 }
 
 export declare type ValueNode = ASTNodeTemplate<'value', {
@@ -73,7 +75,7 @@ export declare namespace Utils {
     /**
      * Throw a specific error with environment info appended.
      */
-    const raise: (constructor: ErrorConstructor, message: string, referrer: SyntaxNode, context: ScriptContext) => never;
+    const raise: (constructor: ErrorConstructor, message: string, referrer: SyntaxNode | null, context: ScriptContext | null) => never;
 
     const parseNumber: (node: NumberNode, context: ScriptContext) => number;
 
@@ -101,6 +103,8 @@ export declare namespace Utils {
     const toString: (value: ContextValue, previewSize?: number, previewIndent?: string) => string;
 
     const toDisplay: (value: ContextValue, previewSize?: number | undefined, previewIndent?: string | undefined) => string;
+
+    const filterValue: (value: unknown) => ContextValue;
 
 }
 
@@ -193,7 +197,7 @@ export declare const getProperty: (target: ContextValue, key: ContextValue, allo
 
 export declare const setProperty: (target: ContextValue, key: ContextValue, value: ContextValue, allowMagic: boolean, keyReferrer: SyntaxNode, operationReferrer: SyntaxNode, context: ScriptContext) => void;
 
-export declare const createClass: (description: Dict, referrer: SyntaxNode, context: ScriptContext) => Dict;
+export declare const createClass: (description: Dict, referrer: SyntaxNode | null, context: ScriptContext | null) => Dict;
 
 export declare const getConstructorOf: (dict: Dict) => ContextValue;
 
