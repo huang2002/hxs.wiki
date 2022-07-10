@@ -18,8 +18,8 @@ If the original promise is resolved,
 `onResolve` will be invoked with resolved data as the only argument,
 and the state of the new promise will depend on what `onResolve` returns.
 If it returns a promise, then the new promise will mock its state;
-otherwise, the new promise resolves with the returned value of `onResolve`
-if no error occurs and rejects with any error emerges.
+otherwise, the new promise will be resolved with the return value of `onResolve`
+if no error occurs and be rejected with any error emerges.
 
 If the original promise is rejected and `onReject` is provided,
 `onReject` will be invoked with rejecting reason as the only argument.
