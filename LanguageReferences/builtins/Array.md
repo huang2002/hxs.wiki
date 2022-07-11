@@ -145,9 +145,7 @@ For example,
 
 ```txt
 a = [1, 2, 3];
-b = Array.map(a, @(x) {
-    return(2 ** x);
-});
+b = a:map((x) => (2 ** x));
 "b becomes [2, 4, 8] here.";
 ```
 
@@ -164,9 +162,7 @@ For example,
 
 ```txt
 a = [1, 2, 3];
-b = Array.map(a, @(x) {
-    return((x & 1) === 1); "odd";
-});
+b = a:filter((x) => ((x & 1) === 1)); "odd";
 "b becomes [1, 3] here.";
 ```
 
