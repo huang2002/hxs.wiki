@@ -49,3 +49,31 @@ Create a promise resolved with the given data.
 > Promise.reject(reason)
 
 Create a promise rejected with the given reason.
+
+## all
+
+> Promise.all(promises)
+
+Create a new promise that is resolved when all the given promises are resolved
+and is rejected when any of them is rejected.
+When all promises are resolved,
+the new promise will be resolved with an array containing corresponding data.
+If any of them is rejected, the new promise will be rejected with the first rejecting reason.
+
+## any
+
+> Promise.any(promises)
+
+Create a new promise that is resolved when any of the given promises is resolved
+and is rejected when all of them are rejected.
+When any promise is resolved,
+the new promise will be resolved with the same data,
+and other promises will be ignored.
+If all of the given promises are rejected,
+the new promise will be rejected.
+
+## race
+
+> Promise.race(promises)
+
+Create a new promise which mocks the first promise that is settled.

@@ -81,6 +81,12 @@ Empties the given array.
 Flatten the given array of arrays.
 You can optionally specify the flattening depth.
 
+## reverse
+
+> Array.reverse(array)
+
+Reverse the given array in place and returns `array` itself.
+
 ## unpack
 
 > Array.unpack(array, names, loose = false)
@@ -125,7 +131,7 @@ The default comparing function sorts elements in ascending order.
 > Array.forEach(array, callback)
 
 Iterates `array` and invokes `callback` on each element.
-The callback is provided with 3 arguments: element, index and `array`.
+The callback is provided with 3 arguments: `element`, `index` and `array`.
 
 ## map
 
@@ -133,7 +139,7 @@ The callback is provided with 3 arguments: element, index and `array`.
 
 Maps `array` to a new one, where new elements are returned by `callback`.
 (The original array won't be modified.)
-The callback is provided with 3 arguments: element, index and `array`.
+The callback is provided with 3 arguments: `element`, `index` and `array`.
 
 For example,
 
@@ -152,14 +158,77 @@ b = Array.map(a, @(x) {
 Filters `array` and returns a new array representing the result.
 (Elements are kept only when `callback` returns `true`;
 The original array won't be modified.)
-The callback is provided with 3 arguments: element, index and `array`.
+The callback is provided with 3 arguments: `element`, `index` and `array`.
 
 For example,
 
 ```txt
 a = [1, 2, 3];
 b = Array.map(a, @(x) {
-    return((x & 1) == 1); "odd";
+    return((x & 1) === 1); "odd";
 });
 "b becomes [1, 3] here.";
+```
+
+## every
+
+> Array.every(array, callback)
+
+Returns `false` if `callback` returns `false` for any element in `array`;
+returns `true` if `callback` returns `true` for all elements or `array` is empty.
+The callback is provided with 3 arguments: `element`, `index` and `array`.
+
+For example,
+
+```txt
+a = [1, 2, 3];
+allPositive = a:every((x) => (x > 0)); "true";
+allOdd = a:every((x) => ((x & 1) === 1)); "false";
+```
+
+## some
+
+> Array.some(array, callback)
+
+Returns `true` if `callback` returns `true` for any element in `array`;
+returns `false` if `callback` returns `false` for all elements or `array` is empty.
+The callback is provided with 3 arguments: `element`, `index` and `array`.
+
+For example,
+
+```txt
+a = [1, 2, 3];
+someOdd = a:some((x) => ((x & 1) === 1)); "true";
+someNegative = a:some((x) => (x < 0)); "false";
+```
+
+## findIndex
+
+> Array.findIndex(array, callback)
+
+Returns the first index where `callback` returns `true`;
+throws an error if `callback` returns `false` for all elements.
+The callback is provided with 3 arguments: `element`, `index` and `array`.
+
+For example,
+
+```txt
+a = [1, 2, 3];
+indexOdd = a:findIndex((x) => ((x & 1) === 1)); "0";
+indexNeg = a:findIndex((x) => (x < 0)); "Error!";
+```
+
+## find
+
+> Array.find(array, callback)
+
+Similar to [`Array.findIndex`](#findIndex),
+but returns the element instead of the index.
+
+For example,
+
+```txt
+a = [1, 2, 3];
+indexOdd = a:findIndex((x) => ((x & 1) === 1)); "1";
+indexNeg = a:findIndex((x) => (x < 0)); "Error!";
 ```
