@@ -19,13 +19,14 @@ If the original promise is resolved,
 and the state of the new promise will depend on what `onResolve` returns.
 If it returns a promise, then the new promise will mock its state;
 otherwise, the new promise will be resolved with the return value of `onResolve`
-if no error occurs and be rejected with any error emerges.
+if no error occurs and be rejected with any error that emerges.
 
 If the original promise is rejected and `onReject` is provided,
-`onReject` will be invoked with rejecting reason as the only argument.
-If `onReject` is executed without any error,
-the new promise will be resolved with `null`;
-otherwise, it will be rejected with the error occurred.
+`onReject` will be invoked with rejecting reason as the only argument,
+and the state of the new promise will depend on what `onReject` returns.
+If it returns a promise, then the new promise will mock its state;
+otherwise, the new promise will be resolved with the return value of `onReject`
+if no error occurs and be rejected with any error that emerges.
 
 If the original promise is rejected and `onReject` is omitted,
 the new promise will also be rejected with the same reason as the original one.
@@ -37,6 +38,17 @@ the new promise will also be rejected with the same reason as the original one.
 Similar to `promise.then`, but adds rejection handler only.
 If the original promise is resolved,
 the returned promise will be resolved with the same data.
+
+## finally
+
+> promise.finally(callback)
+
+Add a handler which will be invoked with no arguments
+when the promise is settled(resolved or rejected)
+and get a new promise.
+
+The new promise will be rejected with any error occurred in `callback`.
+If no error occurs, it will mock the original promise.
 
 ## resolve
 
