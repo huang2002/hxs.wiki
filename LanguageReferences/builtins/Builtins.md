@@ -1,5 +1,22 @@
 # Builtins
 
+## Built-in Dicts
+
+These built-in dicts are namespaces with separate documentations:
+
+|    Name    |  Documentation Link  |
+|:----------:|:--------------------:|
+|  `Class`   |    [Class](Class)    |
+|  `String`  |   [String](String)   |
+|  `Array`   |    [Array](Array)    |
+|   `Dict`   |     [Dict](Dict)     |
+| `Function` | [Function](Function) |
+|  `Number`  |   [Number](Number)   |
+|   `Math`   |     [Math](Math)     |
+|   `JSON`   |     [JSON](JSON)     |
+| `Promise`  |  [Promise](Promise)  |
+|   `Time`   |     [Time](Time)     |
+
 ## help
 
 > help(target)
@@ -48,22 +65,6 @@ The placeholder is useful in certain cases,
 where you just want to store something temporarily.
 However, if you need to store some value for future use,
 using ordinary variables should be a better choice.
-
-## Built-in Dicts
-
-These built-in dicts are namespaces with separate documentations:
-
-|    Name    |  Documentation Link  |
-|:----------:|:--------------------:|
-|  `Class`   |    [Class](Class)    |
-|  `String`  |   [String](String)   |
-|  `Array`   |    [Array](Array)    |
-|   `Dict`   |     [Dict](Dict)     |
-| `Function` | [Function](Function) |
-|  `Number`  |   [Number](Number)   |
-|   `Math`   |     [Math](Math)     |
-|   `JSON`   |     [JSON](JSON)     |
-| `Promise`  |  [Promise](Promise)  |
 
 ## Built-in Functions
 

@@ -89,3 +89,9 @@ the new promise will be rejected.
 > Promise.race(promises)
 
 Create a new promise which mocks the first promise that is settled.
+
+## timeout
+
+> Promise.timeout(milliseconds)
+
+Create a promise that is resolved with `null` after specific milliseconds.
