@@ -158,6 +158,18 @@ A utility function that combines `Array.includes` and `String.includes`.
 
 Print all arguments to the console.
 
+### assert
+
+> assert(condition, errorMessage = 'assertion failed')
+
+Perform an assertion:
+
+```txt
+if (!condition) {
+    raise(errorMessage);
+};
+```
+
 ### number
 
 > number(value)
