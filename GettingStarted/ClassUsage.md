@@ -16,13 +16,13 @@ on which the functions are called.
 Here is an example:
 
 ```txt
-_id = -1;
+_animalId = -1;
 
 Animal = Class({
     @__init(type = 'animal') {
-        this.id = (_id += 1);
+        this.id = (_animalId += 1);
         this.type = type;
-        forward([#_id]);
+        forward([#_animalId]);
     },
     @eat(food) {
         print(this.type, '#', this.id, ' is eating ', food, '.');
@@ -36,7 +36,8 @@ Human = Class.extend(Animal, ['human'])({
     @__init(name) {
         this.name = name;
     },
-    @sleep() { "override `animal.sleep`";
+    @sleep() {
+        "override `animal.sleep`";
         print('zzzzz.');
     },
     @speak() {

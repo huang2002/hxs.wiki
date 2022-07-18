@@ -32,8 +32,8 @@ which receives a variable name and returns a boolean telling whether the
 variable exists:
 
 ```txt
-print(exist(#null)); `Prints "true".`;
-print(exist(#undefined)); `Prints "false".`;
+print(exist(#null));        "Prints `true`.";
+print(exist(#undefined));   "Prints `false`.";
 ```
 
 To delete a variable, use `delete`:
@@ -99,12 +99,12 @@ Functions can be invoked in two ways:
 
 Inside each function, there are some pre-defined variables:
 
-| Variable Name | Description                                                                                  |
-|:-------------:|:---------------------------------------------------------------------------------------------|
-|    `this`     | A value provided by invoker.                                                                 |
-|  `arguments`  | An array containing all arguments.                                                           |
-|   `return`    | A function which enables you to return some value and/or stops the execution of the function |
-|   `forward`   | See below.                                                                                   |
+| Variable Name | Description                                                                                   |
+|:-------------:|:----------------------------------------------------------------------------------------------|
+|    `this`     | A value provided by invoker.                                                                  |
+|  `arguments`  | An array containing all arguments.                                                            |
+|   `return`    | A function which enables you to return some value and/or stops the execution of the function. |
+|   `forward`   | See below.                                                                                    |
 
 ### Forward Variables
 
@@ -128,7 +128,7 @@ never exists outside function `foo`.
 
 If you want some variables to be available outside a function,
 you can use `forward` function to forward these variables to the outside:
-(This is done immediately and undefined variable names  result in errors.)
+(This is done immediately and undefined variable names result in errors.)
 
 ```txt
 x = 0;
@@ -157,7 +157,7 @@ which only does some calculation and returns the result. For example,
 ```txt
 double = (x) => (x * 2);
 a = [0, 1, 2];
-b = Array.map(a, double);
+b = a:map(double);
 "b becomes [0, 2, 4] now.";
 ```
 
@@ -177,12 +177,12 @@ print(Array.create(arraySize, initValue));
 ```
 
 Then, use index access operation to access values at specific index:
-(indices start from 0 and negative ones mean counting from the last element)
+(Indices start from 0 and negative ones mean counting from the last element.)
 
 ```txt
 myArray = ['a', 'b', 'c'];
-print(myArray[0]); `Prints "a"`;
-print(myArray[-1]); `Prints "c"`;
+print(myArray[0]); "Prints 'a'.";
+print(myArray[-1]); "Prints 'c'.";
 ```
 
 And use `Array.*` functions to modify your array. (See [Array](Array).)
@@ -195,7 +195,10 @@ where each key(string) maps to a specific value(anything).
 You can create dicts using `{ key -> value, ... }` syntax:
 
 ```txt
-myDict = { #a -> 0, #b -> 'blahblah', };
+myDict = {
+    #a -> 0,
+    #b -> 'blahblah',
+};
 ```
 
 There are many built-in dicts, like namespace `Dict`,
@@ -233,8 +236,8 @@ x = {
     #__opposite -> () => (-x.value),
 };
 
-print(x + 1); "2";
-print(-x); "-1";
+print(x + 1);   "2";
+print(-x);      "-1";
 ```
 
 For unary operators,
@@ -363,15 +366,15 @@ And use it like this:
 ```txt
 map = Map();
 map[#foo] = 'bar';
-map[map] = map; "Map anything!";
+map[map] = map;         "Map anything!";
 
 print(map[#foo]);
 print(map[map]);
 
-remove(map, map);      "Remove non-string keys,";
-dict = {}:assign(map); "and assign the map to a dict!";
+remove(map, map);       "Remove non-string keys,";
+dict = {}:assign(map);  "and assign the map to a dict!";
 print(dict.foo);
 
-map:unpack([#foo]);  "Or even unpack it!";
+map:unpack([#foo]);     "Or even unpack it!";
 print(foo);
 ```

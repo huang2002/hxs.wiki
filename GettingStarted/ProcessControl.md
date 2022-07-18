@@ -9,11 +9,11 @@ so that you can do some operations on certain conditions:
 
 ```txt
 if (condition0) {
-    print('`condition0` is `true`');
+    print('`condition0` is `true`.');
 } (condition1) {
-    print('`condition0` is `false` but `condition1` is `true`');
+    print('`condition0` is `false` but `condition1` is `true`.');
 } (true) {
-    print('all conditions above are `false`');
+    print('all conditions above are `false`.');
 };
 ```
 
@@ -21,11 +21,11 @@ The above example is equivalent to the JavaScript code below:
 
 ```js
 if (condition0) {
-    console.log('`condition0` is `true`');
+    console.log('`condition0` is `true`.');
 } else if (condition1) {
-    console.log('`condition0` is `false` but `condition1` is `true`');
+    console.log('`condition0` is `false` but `condition1` is `true`.');
 } else {
-    console.log('all conditions above are `false`');
+    console.log('all conditions above are `false`.');
 }
 ```
 

@@ -176,5 +176,5 @@ to expand an array or dict in current place:
     print(greeting, ' ', name);
 };
 
-greet('hello'); `Prints "hello world".`;
+greet('hello'); "Prints 'hello world'.";
 ```

@@ -49,8 +49,8 @@ Given `foo.hxs`:
 ```txt
 exports = getExports();
 
-"Store `target` in the exports dict
- so that external modules can modify it.";
+" Store `target` in the exports dict
+  so that external modules can modify it. ";
 exports.target = 'world';
 
 export({
