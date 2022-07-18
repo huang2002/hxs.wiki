@@ -232,8 +232,8 @@ For example,
 ```txt
 x = {
     #value -> 1,
-    #__plus -> (value) => (x.value + value),
-    #__opposite -> () => (-x.value),
+    #__plus -> (value) => (this.value + value),
+    #__opposite -> () => (-this.value),
 };
 
 print(x + 1);   "2";
@@ -253,9 +253,9 @@ x = {
     #value -> 1,
     @__minus(y, right) {
         if (right) {
-            return(y - x.value);
+            return(y - this.value);
         } (true) {
-            return(x.value - y);
+            return(this.value - y);
         };
     },
 };
