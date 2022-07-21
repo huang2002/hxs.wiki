@@ -42,7 +42,7 @@ Note that `NaN` isn't equal to any number, even itself.
 Strings are used to contain a series of characters.
 In *hxs*, strings can be defined using single quotes('),
 double quotes(") or backquotes(or graves, `),
-and all strings can cross multilines. For example,
+and all strings can cross multiple lines. For example,
 
 ```txt
 str0 = 'Here is a string defined by single quotes';
@@ -77,7 +77,7 @@ short strings that are usually used as variable names:
     };
     print('str: ', str);
 };
-foo();
+foo(2);
 delete(#foo);
 ```
 
